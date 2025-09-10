@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kāneʻohe–Kailua Regional WWTP & Deep Tunnel | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where the Windward regional plant is, why the 3-mile gravity tunnel matters, how full secondary + offshore outfall work (no jargon), and what upgrades are next." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Wastewater</span>
+      <h1>Kāneʻohe–Kailua Regional WWTP & Deep Tunnel</h1>
+      <p class="lead">
+        Windward’s backbone: a three-mile gravity tunnel under ʻOneawa feeding Kailua’s full-secondary plant and a deep-ocean outfall that keeps nearshore waters clear.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Kailua-Regional-WWTP-1.jpg",
+              alt: "Kailua Regional WWTP campus at 95 Kāneʻohe Bay Drive with aeration basins and clarifiers",
+              loading: "eager" %>
+        <figcaption>KRWWTP overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Kailua-Regional-WWTP-2.jpg",
+              alt: "Tunnel influent pump station (TIPS) and headworks that lift flow from the deep tunnel into the plant",
+              loading: "lazy" %>
+        <figcaption>TIPS & headworks — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Kāneʻohe–Kailua + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Address</span><span class="value">95 Kāneʻohe Bay Dr, Kailua</span>
+        <span class="label">Service</span><span class="value">Kāneʻohe–ʻĀhuimanu–Kailua (Koʻolaupoko)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Deep tunnel</span><span class="value">~3 mi · 10-ft ID (TBM)</span>
+        <span class="label">Pump stations</span><span class="value">26 (collection → KWPTF → tunnel)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Outfall</span><span class="value">Mokapu ~5,083 ft offshore · ~105 ft deep</span>
+        <span class="label">Disinfection</span><span class="value">PAA (2025) → UV (target late 2025)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          On Oʻahu’s Windward side at <strong>95 Kāneʻohe Bay Drive, Kailua</strong>, the Kailua Regional WWTP serves much of the <strong>Koʻolaupoko District</strong>—including Kāneʻohe, ʻĀhuimanu, and Kailua neighborhoods like Aikahi Park, Maunawili, Enchanted Lake, and Lanikai.
+        </p>
+        <h3>Where does the wastewater go and return?</h3>
+        <p>
+          Neighborhood sewers and <strong>26 pump stations</strong> route flows to the <strong>Kāneʻohe Pretreatment Facility (KWPTF)</strong>. From there, a <strong>three-mile, 10-ft-diameter gravity tunnel</strong> bored beneath the ʻOneawa Hills conveys flow to Kailua. After <strong>full secondary treatment</strong> and disinfection, effluent is discharged offshore via the <strong>Mokapu deep-ocean outfall</strong> (~5,083 ft from shore at ~105 ft depth) to protect sensitive nearshore waters such as Kailua Bay.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Windward backbone.</strong> Kailua centralized advanced treatment for the Windward communities, eliminating prior treated discharges to Kāneʻohe Bay and improving coastal water quality.</p>
+        <p><strong>Resilience under the hills.</strong> The Kāneʻohe–Kailua <strong>deep tunnel (completed 2018)</strong> added conveyance and in-line storage to equalize storm peaks, reduce overflow risk, and save energy by letting gravity do more of the work—Honolulu’s largest wastewater upgrade at roughly <strong>$375M</strong>.</p>
+        <p><strong>Water-quality upgrades.</strong> The plant adopted <strong>peracetic acid (PAA)</strong> disinfection in <strong>Feb 2025</strong> to suppress bacteria and reduce beach advisories, with a new <strong>UV system</strong> targeted for <strong>late 2025</strong>.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Screen & settle.</strong> Bar screens catch wipes and rags; grit removal takes out sand/pebbles; primary clarifiers settle heavier solids and skim floatables.</p>
+        <p><strong>Biologically clean.</strong> Aeration basins and secondary clarifiers remove dissolved organics—the “secondary” in secondary treatment—producing a clear effluent.</p>
+        <p><strong>Disinfect safely.</strong> Transitioning from interim <strong>PAA</strong> to permanent <strong>UV</strong> avoids large on-site chlorine storage while meeting bacterial limits.</p>
+        <p><strong>Out to deep water.</strong> The Mokapu outfall diffuses treated water offshore, where currents dilute and mix it away from popular beaches.</p>
+        <p><strong>The big pipe under ʻOneawa.</strong> The tunnel is ~3 miles long; excavated ~13 ft, lined to <strong>10-ft internal diameter</strong>, set deep in basalt. The <strong>Tunnel Influent Pump Station (TIPS)</strong> at Kailua lifts flows into the plant.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Kāneʻohe–Kailua + the rest: the choreography</h2>
+        <ul>
+          <li><strong>With Sand Island & Honouliuli.</strong> Island reliability rests on two large urban plants plus Kailua for Windward. The deep tunnel buffers wet-weather spikes; offshore outfalls on all three plants provide robust dispersion, so a hiccup in one area doesn’t ripple island-wide.</li>
+          <li><strong>With the collection system.</strong> Replacing an aging force main, the tunnel centralized flow from KWPTF to KRWWTP and added in-line storage—reducing surcharges and overflows during storms.</li>
+          <li><strong>With public health.</strong> When storms or operations bump bacteria levels, shoreline advisories and increased sampling kick in; 2025 updates reported improved in-compliance trends as PAA took effect, with UV close behind.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community & environment</h2>
+        <ul>
+          <li><strong>Permit & oversight.</strong> Operates under an <strong>NPDES permit (2025–2030)</strong> with a defined Zone of Mixing, routine monitoring, and public reporting for the Mokapu discharge.</li>
+          <li><strong>Keeping Kailua Bay clear.</strong> Placing the outfall ~1 mile offshore and ~100+ ft deep minimizes exposure near beaches; exceedances (often after heavy rain) trigger public notices and frequent testing.</li>
+          <li><strong>Built for neighbors.</strong> The TIPS/headworks structures include enclosures and acoustic/odor controls to fit into the Kailua neighborhood context.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>1965 → regionalization.</strong> Kailua’s plant opened in 1965; a 1994 expansion converted Kāneʻohe and ʻĀhuimanu into preliminary facilities, ending treated discharges to Kāneʻohe Bay and shifting advanced treatment to Kailua.</li>
+          <li><strong>2010s tunnel era.</strong> The Kāneʻohe–Kailua Conveyance & Treatment Facilities Project—<strong>3-mile tunnel + TIPS/headworks</strong>—was completed in <strong>June 2018</strong> on time and budget (~<strong>$375M</strong>).</li>
+          <li><strong>2025 disinfection upgrade.</strong> <strong>PAA</strong> began in Feb 2025; <strong>UV</strong> completion is targeted by <strong>Dec 31, 2025</strong>, further reducing the chance of beach closures after storms.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          A three-mile gravity tunnel under ʻOneawa now feeds Kailua’s regional plant—adding storage, cutting overflows, and pairing full secondary treatment with deep-ocean discharge to keep Windward waters healthy.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

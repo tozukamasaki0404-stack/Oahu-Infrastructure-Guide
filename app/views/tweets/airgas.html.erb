@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Airgas Network on Oʻahu | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Airgas branches are on Oʻahu, why industrial gases matter for daily life, how the delivery modes work, and how the network coordinates with hospitals, airports, labs, and shops." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Industrial Gases</span>
+      <h1>Airgas Network on Oʻahu</h1>
+      <p class="lead">
+        Oxygen, nitrogen, CO₂, and specialty gases for hospitals, restaurants, labs, and shops—moved through a three-branch island network backed by Air Liquide’s statewide supply.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Airgas-Network-1.webp",
+              alt: "Airgas branch storefront and cylinder dock serving Oʻahu customers",
+              loading: "eager" %>
+        <figcaption>Branch & cylinder dock — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Airgas-Network-2.webp",
+              alt: "Bulk/MicroBulk delivery and liquid cylinders supporting hospitals, labs, and food service",
+              loading: "lazy" %>
+        <figcaption>MicroBulk & liquid service — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Airgas + the rest</a></li>
+          <li><a href="#community">Community, safety & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Oʻahu branches</span><span class="value">Honolulu · Waipahu · Kapolei</span>
+        <span class="label">Statewide footprint</span><span class="value">7 Hawaiʻi branches</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Supply modes</span><span class="value">Cylinders · Dewars · MicroBulk · Bulk</span>
+        <span class="label">Key users</span><span class="value">Healthcare · F&B · Trades · Labs</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Support sites</span><span class="value">Air Liquide: Sand Island · Kapolei</span>
+        <span class="label">Extras</span><span class="value">Dry ice · Specialty & calibration gases</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          Airgas (an Air Liquide company) operates a multi-node distribution network anchored by three Oʻahu branches: 
+          <strong>Honolulu (Kalihi): 2305 Kamehameha Hwy</strong>, 
+          <strong>Waipahu: 94-133 Leokane St</strong>, and 
+          <strong>Kapolei: 1008 Opule St</strong>. 
+          Island operations are supported by Air Liquide facilities at <strong>233A Sand Island Access Rd</strong> and <strong>91-163 Hanua St (Kapolei)</strong>. Statewide, Airgas lists <strong>seven Hawaiʻi branches</strong> to backstop local demand.
+        </p>
+        <h3>How do the industrial gases get to you?</h3>
+        <p>
+          Gases arrive on-island and are delivered in four main “supply modes”: high-pressure <strong>cylinders</strong>; liquid <strong>cylinders/dewars</strong> (LN₂/LOX/LAR); on-site <strong>MicroBulk</strong> mini-tanks refilled by truck; and full-size <strong>bulk</strong> tanks for high-volume users. Hospitals, labs, restaurants, and weld shops are served by scheduled routes or call-outs from the nearest branch.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Quiet enablers of daily life.</strong> Medical oxygen for hospitals/EMS; CO₂ and nitrogen for beverages and food packaging; oxygen/acetylene and argon mixes for construction and fabrication; high-purity and calibration gases for research and diagnostics.</p>
+        <p><strong>Resilience from a bigger network.</strong> As part of Air Liquide’s global supply chain, Oʻahu benefits from mainland inventories, safety systems, and logistics playbooks—useful when storms, port congestion, or events spike demand.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Air gases 101.</strong> Oxygen, nitrogen, and argon are made by separating air; on Oʻahu they’re delivered as gas or liquid depending on use. Think of <em>cylinders</em> as six-packs, <em>dewars</em> as coolers, <em>MicroBulk</em> as a mini tanker you keep on site, and <em>bulk</em> as a backyard tank.</p>
+        <p><strong>Beverage CO₂.</strong> Restaurants and breweries swap cylinders or install low-pressure MicroBulk CO₂ systems that reduce change-outs and include room CO₂ monitors for safety.</p>
+        <p><strong>Medical oxygen.</strong> Hospitals combine pipeline systems, manifolded cylinders, and liquid vessels; deliveries are planned around procedures and respiratory peaks.</p>
+        <p><strong>Right-sizing supply.</strong> Outgrowing cylinders but not ready for bulk? MicroBulk adds telemetry options so you don’t run out and cuts rush orders.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Airgas + the rest: the choreography</h2>
+        <ul>
+          <li><strong>Airports & harbors.</strong> Beverage CO₂ and nitrogen for concessions; welding gases for airline and shipyard maintenance. Statewide branches help redistribute stock if a route or harbor is delayed.</li>
+          <li><strong>Hospitals & clinics.</strong> Medical-grade deliveries scheduled to align with procedures and seasonal demand; network scale reduces run-out risk.</li>
+          <li><strong>Campus & labs.</strong> UH and medical labs rely on high-purity mixtures, calibration gases, and liquid nitrogen for freezers—small volumes, high precision.</li>
+          <li><strong>Trades & events.</strong> Shielding gas for fabrication shops, helium/CO₂ for events and beverages—the same trucks and depots keep many small users topped up.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community, safety & environment</h2>
+        <ul>
+          <li><strong>SDS & training.</strong> Safety Data Sheets and training cover hazards such as CO₂ asphyxiation in confined spaces and dry-ice frostbite.</li>
+          <li><strong>Detectors & ventilation.</strong> CO₂ monitors are standard for new indoor beverage installs; proper ventilation keeps staff and customers safe.</li>
+          <li><strong>Digital monitoring.</strong> Remote tank telemetry (e.g., EZ-type services) supports proactive deliveries and fewer emergencies.</li>
+          <li><strong>Reuse by design.</strong> Cylinders are requalified and reused; MicroBulk/Bulk consolidate trips and reduce cylinder scrap and transport emissions.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Who they are.</strong> Airgas is a national distributor and part of Air Liquide, the global gases company. On Oʻahu, Honolulu, Waipahu, and Kapolei are the day-to-day face of that network.</li>
+          <li><strong>Statewide resilience.</strong> With seven Hawaiʻi locations, inventory can shift between islands. Expect more MicroBulk, telemetry, and job-site skids to right-size supply for growing local users.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Airgas keeps Oʻahu’s hospitals, restaurants, labs, and shops breathing—moving oxygen, nitrogen, CO₂, and specialty gases through a three-branch island network backed by statewide supply.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

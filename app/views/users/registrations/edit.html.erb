@@ -1,0 +1,121 @@
+<!-- app/views/devise/registrations/edit.html.erb -->
+<style>
+  :root{
+    --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E5E7EB;
+    --brand:#15803d; --danger:#b91c1c; --danger-bg:#fff5f5;
+    --shadow:0 6px 18px rgba(2,6,23,.08); --radius:14px; --maxw:720px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  .auth-wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}
+  .page-header h1{margin:0;font-size:clamp(1.4rem,1.1vw + 1rem,2rem)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:18px;transition:none} /* ←浮き効果OFF */
+  .errors.card{border-color:#fecaca;background:#fff}
+  .field-row{display:flex;flex-direction:column;margin-top:12px}
+  .label{font-weight:700;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.9rem;margin-left:8px}
+  .subhint{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}
+  .input{width:100%;display:block;padding:10px 12px;border:1px solid var(--border);
+         border-radius:10px;background:#fff}
+  .input:focus{outline:2px solid var(--brand);outline-offset:2px}
+  .actions-row{display:flex;gap:10px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;
+       border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;font-weight:600}
+  .btn-primary{background:var(--brand);color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(22,101,52,.25)}
+  .btn-primary:hover{background:var(--brand)} /* 見た目変化なし */
+  .btn-ghost{background:transparent}
+  .btn-danger{background:var(--danger);color:#fff;border-color:transparent}
+  .danger-card{border-color:#fecaca;background:var(--danger-bg)}
+  .note{color:var(--muted);margin:.25rem 0 0}
+  .backline{margin-top:12px}
+  /* 入力エラー時だけ赤枠に（Devise が .field_with_errors を付与） */
+  .field_with_errors .input{border-color:#ef4444;box-shadow:0 0 0 3px #fee2e2 inset}
+
+  /* ▼ Card hover を完全に無効化（浮かない） */
+  .card{
+    transform: none !important;
+    transition: none !important;          /* アニメーション自体を切る */
+    box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+  }
+
+  .card:hover,
+  .card:focus,
+  .card:active,
+  .card:focus-within,
+  a.card:hover,
+  a.card:focus,
+  a.card:active{
+    transform: none !important;
+    box-shadow: var(--shadow) !important;
+  }
+
+</style>
+
+<div class="auth-wrap">
+  <div class="page-header">
+    <h1>Edit Account</h1>
+    <%= link_to "Back to Posts", tweets_visitor_path, class: "btn btn-ghost" %>
+  </div>
+
+  <% if resource.errors.any? %>
+    <div class="card errors">
+      <%= render "users/shared/error_messages", resource: resource %>
+    </div>
+  <% end %>
+
+  <section class="card" aria-label="Update profile">
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <div class="field-row">
+        <%= f.label :email, class:"label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"input" %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p class="note">Currently waiting confirmation for: <strong><%= resource.unconfirmed_email %></strong></p>
+      <% end %>
+
+      <div class="field-row">
+        <div>
+          <%= f.label :password, class:"label" %>
+          <span class="hint">(leave blank if you don't want to change it)</span>
+        </div>
+        <%= f.password_field :password, autocomplete: "new-password", class:"input" %>
+        <% if @minimum_password_length %>
+          <p class="subhint"><%= @minimum_password_length %> characters minimum</p>
+        <% end %>
+      </div>
+
+      <div class="field-row">
+        <%= f.label :password_confirmation, class:"label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class:"input" %>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <%= f.label :current_password, class:"label" %>
+          <span class="hint">we need your current password to confirm your changes</span>
+        </div>
+        <%= f.password_field :current_password, autocomplete: "current-password", class:"input" %>
+      </div>
+
+      <div class="actions-row">
+        <%= f.submit "Update", class:"btn btn-primary" %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="card danger-card" aria-label="Cancel my account" style="margin-top:16px">
+    <h3 style="margin:0 0 8px">Cancel my account</h3>
+    <%= button_to "Cancel my account", registration_path(resource_name),
+          method: :delete,
+          data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" },
+          class: "btn btn-danger" %>
+  </section>
+
+  <div class="backline">
+    <%= link_to "Back", :back, class:"btn btn-ghost" %>
+  </div>
+</div>
+
+

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nuʻuanu Reservoirs (No. 1 & No. 4) | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="What and where the Nuʻuanu Reservoirs are, why they matter for flood safety in Honolulu, how they work, and what upgrades are next." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* NEW: two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Water & Flood</span>
+      <h1>Nuʻuanu Reservoirs (No. 1 &amp; No. 4)</h1>
+      <p class="lead">
+        High in Nuʻuanu Valley just off Pali Highway, two BWS dams catch Koʻolau rainfall and pace stormwater heading toward downtown Honolulu.
+      </p>
+    </header>
+
+    <!-- Two photos (put images into app/assets/images/nuuanu/ ) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Nuuanu-Reservoir-1.jpg",
+              alt: "Nuʻuanu Reservoir No. 4 embankment and pool seen from above Nuʻuanu Pali Drive",
+              loading: "eager" %>
+        <figcaption>Reservoir No. 4 overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Nuuanu-Reservoir-2.jpg",
+              alt: "Intake tower and outlet works that control releases from Nuʻuanu Reservoir No. 4 to Lulumahu Stream",
+              loading: "lazy" %>
+        <figcaption>Intake & outlet works — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Nuʻuanu + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Reservoir No. 4</span><span class="value">~66 ft high · ~79 MG · ~25 ac</span>
+        <span class="label">Reservoir No. 1</span><span class="value">~34 ft high · ~21 MG · ~10 ac</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Operations</span><span class="value">No. 4 kept ~half full (~30 ft); No. 1 siphoned</span>
+        <span class="label">Outlet</span><span class="value">24-inch to Lulumahu → Nuʻuanu Stream</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Evacuation mapping</span><span class="value">Up to ~12k (No.4) / ~10k (No.1)</span>
+        <span class="label">Ownership</span><span class="value">City & County of Honolulu (BWS)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          High in <strong>Nuʻuanu Valley</strong> near the <strong>Pali Highway</strong>, two small reservoirs—<strong>No. 1</strong> (ʻewa side, near Oʻahu Country Club) and <strong>No. 4</strong> (Diamond Head side, above Nuʻuanu Pali Drive)—hold a portion of Koʻolau rainfall before it rushes down <strong>Nuʻuanu Stream</strong> toward town.
+        </p>
+        <h3>How does water storage &amp; flood control protect you?</h3>
+        <p>
+          By <strong>holding and slowly releasing</strong> stormwater, the reservoirs shave peak flows so intense rain is less likely to overwhelm channels and low-lying neighborhoods makai. <strong>No. 4</strong> is routinely kept <strong>about half full (~30 ft)</strong> with the intake tower partly open; <strong>No. 1</strong> is kept drawn down by <strong>continuous siphoning</strong> because it has <strong>no low-level outlet</strong> (emergency spillway only).
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Flood safety for an urban corridor.</strong> The dams are <strong>state-regulated</strong> with mapped <strong>evacuation zones</strong> and triggers. If water reaches <strong>1 ft below crest</strong>, the City would order evacuations—up to <strong>~12,000 (No.4)</strong> and <strong>~10,000 (No.1)</strong> downstream residents.</p>
+        <p><strong>Everyday watershed management.</strong> Under normal conditions, controlled releases from <strong>No. 4</strong> pass through a <strong>24-inch outlet</strong> to Lulumahu Stream, maintaining baseflow while preserving storage for the next storm.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Catch &amp; hold.</strong> The reservoirs <strong>collect a portion</strong> of rainfall and let the rest move downstream. Keeping <strong>headroom</strong> turns them from “just ponds” into <strong>flood buffers</strong>.</p>
+        <p><strong>Controlled release.</strong> <strong>No. 4</strong> uses an <strong>intake tower + gates</strong> to draw to the outlet; <strong>No. 1</strong> uses <strong>portable siphons/pumps</strong> because it lacks a low-level outlet. Both have <strong>emergency spillways</strong> for rare, very high flows.</p>
+        <p><strong>If there’s an emergency.</strong> BWS, the City’s emergency managers, and DLNR’s Dam Safety Program follow a formal <strong>Emergency Action Plan</strong> with alert levels, public notices, and pre-mapped evacuation routes.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Nuʻuanu + the rest: the choreography</h2>
+        <ul>
+          <li><strong>With streams &amp; the city.</strong> Sitting high in the <strong>Nuʻuanu watershed</strong>, the reservoirs pace how water reaches the urban corridor—complementing the City’s stream/channel work and valley-wide planning.</li>
+          <li><strong>With Honolulu’s water system.</strong> Built for <strong>water supply + flood control</strong> in the past, their primary role today is <strong>storm management</strong>, while potable supply relies on wells and treatment.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community &amp; environment</h2>
+        <ul>
+          <li><strong>At-a-glance facts.</strong> <strong>No. 4</strong> (1910; reconstructed 1933): earthen dam ~<strong>66 ft</strong> high, ~<strong>79 MG</strong> storage over ~<strong>25 acres</strong>. <strong>No. 1</strong> (1899): ~<strong>34 ft</strong> high, ~<strong>21 MG</strong> over ~<strong>10 acres</strong>. Both are <strong>BWS-owned</strong>.</li>
+          <li><strong>Access &amp; recreation.</strong> Fishing at <strong>No. 4</strong> is currently <strong>closed</strong> under updated freshwater regs. Nearby <strong>Lulumahu Falls</strong> is in a restricted watershed—<strong>day-use permit required</strong>—and the permit <strong>does not grant reservoir access</strong>. Respect closures/signage.</li>
+          <li><strong>Construction &amp; drawdowns.</strong> Repairs or temporary drawdowns can muddy Nuʻuanu Stream; BWS coordinates with regulators/public when capacity or construction work requires it.</li>
+          <li><strong>Oversight.</strong> Both fall under <strong>DLNR Dam &amp; Reservoir Safety</strong> with inspections, permits, and annual reporting.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Then (1899–1933).</strong> <strong>No. 1</strong> (1899) and <strong>No. 4</strong> (1910; reconstructed 1933) reflect an era pairing supply and storage high above town.</li>
+          <li><strong>Dam-safety era.</strong> Statewide program updates led to <strong>repairs</strong> and formal <strong>EAPs</strong>; recent environmental docs for <strong>No. 4</strong> repairs and <strong>No. 1</strong> improvements (2024 FEA) lay out modernization.</li>
+          <li><strong>What’s ahead.</strong> Expect vegetation management, instrumentation (piezometers/weirs), outlet/spillway work, and close coordination with the City—plus ongoing public education about evacuation zones and permits in the <strong>Honolulu Watershed Forest Reserve</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Small lakes with a big job: Nuʻuanu’s two reservoirs quietly absorb storm surges above town so downstream neighborhoods don’t have to.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

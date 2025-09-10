@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kapolei Energy Storage (KES) | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where KES is, why it matters as Oʻahu’s after-dark stabilizer, how grid-forming batteries work (no jargon), and how it replaces coal-era functions for a cleaner evening grid." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Energy Storage</span>
+      <h1>Kapolei Energy Storage (KES)</h1>
+      <p class="lead">
+        Oʻahu’s after-dark stabilizer—185 MW / 565 MWh of instant, clean capacity with grid-forming controls and black-start to keep evenings smooth as solar and wind take the lead.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Kapolei-Energy-Storage-1.png",
+              alt: "Rows of containerized battery enclosures and inverters at Kapolei Energy Storage near a Hawaiian Electric substation",
+              loading: "eager" %>
+        <figcaption>KES yard & inverter rows — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Kapolei-Energy-Storage-2.webp",
+              alt: "Substation interconnection equipment and transformers that tie KES into Oʻahu’s high-voltage grid",
+              loading: "lazy" %>
+        <figcaption>Substation interconnection — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#choreo">KES + solar + wind + the rest</a></li>
+          <li><a href="#community">Safety, siting & community</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Power · Energy</span><span class="value">185 MW · 565 MWh</span>
+        <span class="label">Controls</span><span class="value">Grid-forming · Virtual inertia</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Black-start</span><span class="value">Yes (grid energization)</span>
+        <span class="label">Location</span><span class="value">Kapolei Harborside (I-2 zone)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Role</span><span class="value">Evening ramp · Fast frequency</span>
+        <span class="label">Developer</span><span class="value">Plus Power (not AES)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          KES sits in the <strong>Kapolei Harborside</strong> area on Oʻahu’s southwest side, within <strong>industrial (I-2) zoning</strong>, just inland of the harbor and adjacent to a critical <strong>Hawaiian Electric substation</strong>. The site lies <strong>outside the tsunami evacuation zone</strong> and was chosen for its straightforward grid interconnection and industrial surroundings.
+        </p>
+        <h3>How does the electricity get to you?</h3>
+        <p>
+          Think of KES as a large rechargeable <strong>“power reservoir”</strong> tied directly to the island’s high-voltage backbone. It <strong>charges</strong> mostly during sunny or windy periods when clean energy is plentiful, then <strong>discharges</strong> into the substation to support neighborhoods, businesses, rail, and water pumps after sunset or during grid bumps. The short hop to the substation keeps losses low and responses quick.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          KES is the clean-energy stand-in for the retired coal plant at Campbell Industrial Park. Built and owned by <strong>Plus Power</strong> (not AES), it provides up to <strong>185 MW / 565 MWh</strong> of fast, flexible capacity—enough to hit hard evening ramps, shave peaks, and steady frequency on a small island grid.
+        </p>
+        <p>
+          It also includes <strong>grid-forming</strong> controls that supply <strong>virtual inertia</strong> (a software stand-in for the stabilizing spin once provided by large turbines) and a <strong>black-start</strong> capability that can energize a dark section of the grid and boot other resources. In short: it reduces reliance on fossil peakers, smooths the evenings, and speeds recovery after disturbances.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works</h2>
+        <p><strong>Store when it’s easy.</strong> During sunny or windy hours when clean generation is abundant, KES charges—capturing energy that might otherwise be curtailed.</p>
+        <p><strong>Invert to grid power.</strong> Power electronics convert the batteries’ DC into AC that precisely matches the island’s voltage and frequency.</p>
+        <p><strong>Steady the ship.</strong> Grid-forming controls let KES establish a stable electrical waveform and provide “virtual inertia,” so the system holds its footing when it wiggles.</p>
+        <p><strong>React fast.</strong> If frequency dips, KES injects power within milliseconds; if it rises, KES absorbs—two-sided control that damps oscillations.</p>
+        <p><strong>Start from dark.</strong> With <em>black-start</em> capability, KES can energize part of the grid without an external source, creating the platform to bring other plants online.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) KES + solar + wind + the rest: the choreography</h2>
+        <p>
+          Evenings are a relay. <em>Solar</em> owns midday; just after sunset <strong>KES</strong> sprints to flatten the steep “duck-curve” ramp. <em>Wind</em> often carries much of the night; as it ebbs or surges, KES smooths those waves. Urban thermal plants (e.g., Waiau) now run fewer, smarter hours to cover the longer stretches. The result is team play: fast batteries, bright solar, steady wind, and strategically located thermal working together.
+        </p>
+      </section>
+
+      <section id="community">
+        <h2>5) Safety, siting & community</h2>
+        <p>
+          Being in an industrial zone matters: it reduces conflicts with housing, sits outside the tsunami evacuation zone, and connects by a short run to existing transmission equipment. As a zero-emissions (at point of use) resource under its power-purchase contract, KES lowers exposure to fuel-price swings and acts as a big catcher’s mitt for renewable energy that might otherwise be curtailed.
+        </p>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Coal retired (2022).</strong> The AES coal plant at Campbell Industrial Park shut down on <strong>2022-09-01</strong>.</li>
+          <li><strong>KES conceived.</strong> Planned and built to charge from abundant renewables and deliver instantly when needed as the coal-era replacement.</li>
+          <li><strong>Now & next.</strong> As more utility-scale solar and wind arrive on Oʻahu, KES—together with additional storage and smarter dispatch—keeps night-time reliability high while further reducing fossil burn.</li>
+        </ul>
+        <p class="callout"><strong>Naming note:</strong> The nearby coal plant was operated by <em>AES</em>, but <strong>Kapolei Energy Storage is a <em>Plus Power</em> project</strong> operated under contract with Hawaiian Electric.</p>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Kapolei Energy Storage is Oʻahu’s after-dark stabilizer—software-swift, grid-forming battery power that replaces coal-era functions and lets solar and wind do more every day.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

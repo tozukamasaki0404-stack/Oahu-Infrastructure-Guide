@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Honouliuli Wastewater Treatment Plant | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Honouliuli is, why it matters for West Oʻahu, how secondary treatment works (no jargon), and how it pairs with recycled water next door." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Wastewater</span>
+      <h1>Honouliuli Wastewater Treatment Plant (HWWTP)</h1>
+      <p class="lead">
+        West Oʻahu’s backbone—now full secondary treatment with UV disinfection, feeding one of Hawaiʻi’s largest recycled-water hubs next door.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Honouliuli-WWTP-1.webp",
+              alt: "Honouliuli WWTP campus inland of ʻEwa/Kapolei with aeration basins and clarifiers",
+              loading: "eager" %>
+        <figcaption>Honouliuli overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Honouliuli-WWTP-2.jpg",
+              alt: "UV disinfection and outfall pump facilities routing treated effluent to the deep-ocean diffuser",
+              loading: "lazy" %>
+        <figcaption>UV & ocean outfall — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Honouliuli + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Treatment level</span><span class="value">Full secondary (Jan 2024)</span>
+        <span class="label">Disinfection</span><span class="value">UV (no bulk chlorine)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Outfall</span><span class="value">9,300 ft offshore · ~200 ft deep</span>
+        <span class="label">Pipeline length</span><span class="value">≈ 19,700 ft incl. diffuser</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Recycled water</span><span class="value">≈ 12 MGD via HWRF</span>
+        <span class="label">Service area</span><span class="value">West Mamala (Hālawa → Makakilo)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          In West Oʻahu at the mauka edge of <strong>ʻEwa/Kapolei</strong>, inland from <strong>Oneʻula Beach Park</strong>. The plant serves the <strong>West Mamala</strong> service area—roughly <strong>Hālawa to Makakilo</strong> (including Barbers Point, ʻEwa, Kapolei, and Mililani). Treated effluent reaches the ocean via a <strong>deep-water outfall</strong> built in 1979 that extends <strong>9,300 ft</strong> offshore to about <strong>200 ft</strong> depth; the land-plus-ocean pipeline totals about <strong>19,700 ft</strong> with a diffuser for rapid mixing in Mamala Bay.
+        </p>
+        <h3>Where does the wastewater go and return?</h3>
+        <p>
+          Flow arrives through five major interceptors (<strong>Makakilo, Waipiʻo Peninsula, ʻEwa Gentry, ʻEwa Beach, Barbers Point/Navy</strong>). After secondary treatment and disinfection, most effluent is discharged through the deep outfall; a significant portion is routed next door to the <strong>Honouliuli Water Recycling Facility (HWRF)</strong> to become <strong>R-1 and RO</strong> water for irrigation and industry across ʻEwa/Kapolei.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>West Oʻahu’s backbone.</strong> Honouliuli carries the west side while Sand Island serves urban Honolulu; together they keep neighborhoods, schools, industry, and tourism running day-to-day.</p>
+        <p><strong>Reuse at scale.</strong> Since 2000, HWRF has produced about <strong>12 MGD</strong> of recycled water (R-1 + RO), cutting potable demand for parks, golf courses, cooling towers, and industry—right where growth is happening.</p>
+        <p><strong>Resilience & compliance.</strong> Commissioned as a <strong>full secondary plant in Jan 2024</strong> (ahead of the Consent Decree deadline), Honouliuli improves reliability year-round and reduces pollutant loads to Mamala Bay as West Oʻahu grows.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Screen & settle.</strong> Bar screens catch wipes and rags; grit systems remove sand. Primary clarifiers let heavier solids settle and floatables skim off.</p>
+        <p><strong>Biology does the polish.</strong> Aeration basins and high-rate biological contactors feed activated-sludge processes. Mixed liquor flows to <strong>six secondary clarifiers</strong> where biomass settles and clear effluent is drawn off.</p>
+        <p><strong>Disinfect safely.</strong> Final effluent is <strong>UV-disinfected</strong>—no large on-site chlorine storage—then sent either to the deep outfall or to HWRF for tertiary polishing to <strong>R-1/RO</strong>.</p>
+        <p><strong>Solids become resources.</strong> New <strong>centrifuges</strong> dewater biosolids; the city is implementing <strong>thermal hydrolysis</strong> and a <strong>sludge dryer</strong> to cut volume and improve handling.</p>
+        <p><strong>Power from what you treat.</strong> Energy upgrades include <strong>biogas cleaning & storage</strong>, <strong>CHP</strong>, <strong>biogas vehicle fueling</strong>, <strong>PV arrays</strong>, and <strong>EV charging</strong>—wringing value from the treatment process.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Honouliuli + the rest: the choreography</h2>
+        <ul>
+          <li><strong>With Sand Island WWTP.</strong> Honouliuli’s new secondary train balances the west; Sand Island’s multi-phase MBR/secondary program (to 2035) covers the urban core. They share storm peaks, maintenance windows, and ocean-outfall capacity.</li>
+          <li><strong>With HWRF.</strong> Honouliuli supplies secondary effluent to the adjacent recycling facility, which produces <strong>R-1 for irrigation</strong> and <strong>RO for industry</strong>; public tours highlight how reuse cuts potable demand.</li>
+          <li><strong>With the collection system.</strong> Five interceptors and multiple pump stations feed Honouliuli; the expanded process and outfall provide headroom for wet-weather surges and growth in Ho‘opili/Kapolei.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community & environment</h2>
+        <ul>
+          <li><strong>Permit & monitoring.</strong> Operates under <strong>NPDES HI0020877</strong> (effective Oct 1, 2020; expires Sept 30, 2025) with offshore monitoring and frequent sampling in West Mamala Bay.</li>
+          <li><strong>Public education via reuse.</strong> HWRF offers by-appointment tours showing how recycled water supports parks, courses, and cooling loads.</li>
+          <li><strong>Neighborhood fit.</strong> Newer labs, maintenance/admin spaces, and odor/solids upgrades help the plant run cleaner and quieter.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Built & expanded.</strong> Service began in <strong>1978</strong> as a primary plant; a partial secondary train came online in <strong>1996</strong>. In <strong>2000</strong>, the reclamation facility next door started producing recycled water.</li>
+          <li><strong>Consent Decree era.</strong> The 2010 settlement set three milestones: collection-system work (by 2020), <strong>Honouliuli to secondary by 2024</strong>, and <strong>Sand Island to secondary by 2035</strong>. Honouliuli’s full secondary was commissioned <strong>Jan 2024</strong> and turned over to operations in <strong>May 2024</strong>.</li>
+          <li><strong>Forward path.</strong> Continued optimization (energy, odor, solids), expanded reuse via HWRF, and tight coordination with Sand Island’s MBR program—pushing Honolulu toward higher-quality effluent and more recycled water on both sides of the island.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Honouliuli is West Oʻahu’s modern, full-secondary workhorse—cleaning water, powering itself with biogas and PV, and feeding a major recycled-water hub that keeps ʻEwa/Kapolei growing sustainably.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

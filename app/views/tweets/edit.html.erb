@@ -1,0 +1,64 @@
+<!-- app/views/tweets/edit.html.erb -->
+<style>
+  :root{
+    --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E5E7EB;
+    --brand:#15803d; --brand-dark:#166534; --shadow:0 6px 18px rgba(2,6,23,.08);
+    --radius:14px; --maxw:820px;
+  }
+  .edit-wrap{max-width:var(--maxw);margin:0 auto;padding:20px 24px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+  .page-header h1{margin:0;font-size:clamp(1.4rem,1.2vw + 1rem,2rem)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .form-card{padding:16px}
+  .field{display:grid;gap:8px;margin-bottom:12px}
+  .label{font-weight:700}
+  .hint{color:var(--muted);font-size:.92rem;margin-top:-4px;margin-bottom:8px}
+  .input{
+    width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px;
+    font-size:1rem; background:#fff; color:var(--text);
+  }
+  .input:focus{outline:2px solid var(--brand); outline-offset:2px; border-color:transparent}
+  .actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;
+       border:1px solid var(--border); background:#fff; color:var(--text); text-decoration:none; cursor:pointer; font-weight:600}
+  .btn-primary{background:var(--brand); color:#fff; border-color:transparent; box-shadow:0 2px 8px rgba(22,101,52,.25)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:transparent}
+  /* ▼ Card hover を完全に無効化（浮かない） */
+  .card{
+    transform: none !important;
+    transition: none !important;          /* アニメーション自体を切る */
+    box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+  }
+
+  .card:hover,
+  .card:focus,
+  .card:active,
+  .card:focus-within,
+  a.card:hover,
+  a.card:focus,
+  a.card:active{
+    transform: none !important;
+    box-shadow: var(--shadow) !important;
+  }
+</style>
+
+<div class="edit-wrap">
+  <div class="page-header">
+    <h1>Edit Visitor Report</h1>
+    <%= link_to "Back to Posts", tweets_visitor_path, class: "btn btn-ghost" %>
+  </div>
+
+  <%= form_for @tweet, html: { class: "card form-card" } do |f| %>
+    <div class="field">
+      <%= f.label :comment, "Comment", class: "label" %>
+      <p class="hint">Short note about your visit (public).</p>
+      <%= f.text_field :comment, size: 140, class: "input" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Edit", class: "btn btn-primary" %>
+      <%= link_to "Cancel", tweet_path(@tweet), class: "btn btn-ghost" %>
+    </div>
+  <% end %>
+</div>

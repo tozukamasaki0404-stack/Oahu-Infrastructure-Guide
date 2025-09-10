@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kahe Power Plant | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Kahe is, why it matters for Oʻahu’s evening grid, how a steam station works, and how it blends with solar, wind, and big batteries." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Power</span>
+      <h1>Kahe Power Plant (KPP)</h1>
+      <p class="lead">
+        Oʻahu’s long-haul anchor on the west shore—able to hold firm evening power, steady voltage and frequency, and make room for more solar, wind, and big batteries.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Main-Picture.jpg",
+              alt: "Kahe Power Plant on Oʻahu’s west shore at Kahe Point; stacks and intake area by the coast known as Electric Beach",
+              loading: "eager" %>
+        <figcaption>Kahe at Kahe Point — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Kahe-Power-Plant-2.jpg",
+              alt: "Boiler–turbine–generator and seawater cooling loop that condenses steam and returns slightly warmer water offshore",
+              loading: "lazy" %>
+        <figcaption>Steam cycle & cooling — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#blend">Kahe + solar + wind + big batteries</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#history">Short history</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Grid position</span><span class="value">West Oʻahu · Kahe Point</span>
+        <span class="label">Primary role</span><span class="value">Firm evening capacity</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Cooling</span><span class="value">Seawater once-through</span>
+        <span class="label">Beachfront</span><span class="value">“Electric Beach” coast</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Integration</span><span class="value">Works with PV, wind & BESS</span>
+        <span class="label">Nearby</span><span class="value">Farrington Hwy / Kapolei</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          Kahe sits on Oʻahu’s west shore at <strong>Kahe Point</strong>, a short drive from <strong>Kapolei</strong> along <strong>Farrington Highway</strong>. Locals know the shoreline in front as <strong>“Electric Beach.”</strong> The plant grounds aren’t open for tours, but the public beach park across the road is where most people glimpse the stacks against turquoise water. From this single coastal spot, Kahe ties into the island-wide network so lights come on everywhere from the west side into town.
+        </p>
+        <h3>How does the electricity get to you?</h3>
+        <p>
+          Think of the grid like roads: the plant is the on-ramp that makes electricity; tall transmission lines are the freeways that move high-voltage power across the island; substations are interchanges that step the voltage down; and neighborhood lines are local streets serving homes, schools, shops, pumps, and rail. Another picture is a water system: Kahe “pumps” electricity into the grid, substations lower the “pressure,” and distribution lines carry it to where people live and work. For a safe look, use public viewpoints along the coast and avoid plant gates and marked areas.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          Oʻahu has a daily <strong>“dinner-time gap.”</strong> Midday, rooftop PV and solar farms flood the system with clean energy, so big plants like Kahe can idle down and save fuel. As the sun drops, demand climbs right when solar falls—ovens, A/C, elevators, rail, lighting, and events all stack up. That moving gap must be filled in real time. <strong>Kahe provides firm power</strong>: output the grid can call on and hold for hours so hospitals, data centers, water pumps, and neighborhoods get a normal evening instead of voltage dips or constraints.
+        </p>
+        <p>
+          The grid also needs predictability when life isn’t predictable. Sudden cloud banks, a wind lull, a major event, a transmission line trip—a system with only solar, wind, and small batteries would wobble. Add a steady source like Kahe and the bumps smooth out: lights stay on, pumps keep moving water, servers hum, and dinner cooks on time. This isn’t renewables versus Kahe; it’s <strong>renewables + storage + Kahe</strong>, where Kahe lets renewables shine by catching the evening gap and rare surprises.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Make steam.</strong> Fuel heats a boiler. Ultra-pure water inside metal tubes turns into high-pressure steam—picture a super-strong kettle, scaled up.</p>
+        <p><strong>Spin a turbine &amp; make power.</strong> Steam jets through rows of blades, spinning a turbine that turns a generator. Spinning coils in magnetic fields creates the AC power the grid uses.</p>
+        <p><strong>Cool &amp; recycle.</strong> In a condenser, thousands of cool tubes help the steam become water again, which returns to the boiler to repeat the cycle. <strong>Kahe uses seawater</strong> as the cooling medium; it never mixes with the pure steam-water, it just carries away heat and returns offshore slightly warmer—one reason marine life is often active near Electric Beach.</p>
+        <p><strong>Monitored under permits.</strong> Fuel quality, burner settings, cooling-water temperature/flow, and stack emissions are measured and controlled. Operators’ screens may be full of numbers, but the aim is simple: keep the steam smooth, the turbine steady, and electricity flowing safely hour after hour.</p>
+      </section>
+
+      <section id="blend">
+        <h2>4) Kahe + solar + wind + big batteries: the choreography</h2>
+        <p>
+          Think of Oʻahu’s power system as a relay: <em>solar</em> wins midday; <em>batteries</em> sprint just after sunset with instant response; <em>wind</em> often carries the night; and <strong>Kahe</strong> is the marathoner—it doesn’t sprint, but it can run for many hours, carrying the team through long evenings, slow cloud banks, and wind lulls. On sunny days, batteries quietly fill while Kahe rests lower; after sunset, batteries cover the steep drop, then Kahe ramps and holds steady through the night. On cloudy afternoons, Kahe picks up earlier; on windy nights (North Shore turbines spinning), Kahe turns down but stays synchronized, stepping in instantly if wind eases or a line trips. The mix lets the island cut fuel use and emissions without sacrificing reliability.
+        </p>
+        <p>
+          If you’ve heard of the “duck curve,” it’s the graph where midday solar makes demand look low, then the line rockets up at sunset like a duck’s neck. Batteries trim the steepest part; Kahe flattens the rest so the evening looks like a gentle hill. Team play, day after day.
+        </p>
+      </section>
+
+      <section id="community">
+        <h2>5) Community &amp; environment—right next to “Electric Beach”</h2>
+        <p>
+          Stand on the shore and you’ll hear waves, see the stacks, and often spot fish and turtles. The beach and walkways are public, but the plant is an active industrial site—stay outside fences and marked areas. Currents and surf can change quickly; check signs or local advisories. Be reef-kind (don’t touch coral or wildlife; use reef-friendly sunscreen; pack out trash) and give protected wildlife space. Behind the scenes, operators monitor cooling-water temperature/flow, air emissions, fuel handling, and noise under permits. The daily goal is straightforward: keep people safe, protect the coast, and deliver steady power.
+        </p>
+      </section>
+
+      <section id="history">
+        <h2>6) Short history—how Kahe grew and how its job changed</h2>
+        <p>
+          Kahe’s story tracks Oʻahu’s growth. The first unit arrived in the 1960s as population and tourism rose; homes spread westward and hotels and businesses needed reliable power. The coast offered deep water and room for equipment, so more steam units were added until the site reached six in total. For decades, plants like Kahe ran in a “baseload” style—steady, round-the-clock output while demand rose and fell around them. As coal retired and solar + wind expanded, big batteries joined to smooth the evening ramp. That didn’t make Kahe obsolete; it changed its job. Today, Kahe runs smarter hours—lower on bright, breezy afternoons; higher through long evenings or cloudy spells—while providing the stability services a high-renewables grid needs. Looking ahead: more renewables, more storage, targeted upgrades to keep older equipment safe and flexible, and fewer full-speed hours but more balancing hours.
+        </p>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Kahe is Oʻahu’s thermal backbone—steady, long-haul power that keeps the grid calm so solar, wind, and batteries can do more every day.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

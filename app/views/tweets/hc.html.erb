@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HC&D Kapā‘a Quarry | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Kapā‘a Quarry is, why island-made aggregates matter, how quarrying and dispatch work (no jargon), and how this Windward site fits the island’s construction choreography." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Aggregates</span>
+      <h1>HC&amp;D Kapā‘a Quarry</h1>
+      <p class="lead">
+        Windward basalt turned into the base, stone, and sand that keep Oʻahu’s roads, runways, and buildings standing—quarried at Kapā‘a and dispatched island-wide every workday.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Kapaa-Quarry-1.jpg",
+              alt: "Aerial/bench view of HC&D Kapā‘a Quarry in the Kapā‘a Industrial area with active faces and haul roads",
+              loading: "eager" %>
+        <figcaption>Quarry benches & haul roads — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Kapaa-Quarry-2.jpg",
+              alt: "Load-out and scale house area where trucks are filled, weighed, and dispatched to island job sites",
+              loading: "lazy" %>
+        <figcaption>Load-out & scales — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Aggregates + the rest</a></li>
+          <li><a href="#community">Community, safety & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Address</span><span class="value">26 Kapaa Quarry Pl, Kailua</span>
+        <span class="label">Dispatch</span><span class="value">Weekday daylight hours</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Products</span><span class="value">Base, graded stone (#3/#4), chips (#8), sands</span>
+        <span class="label">Plants</span><span class="value">Concrete: Sand Island + Kapā‘a (satellite)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Scale of site</span><span class="value">~416 acres (current pit area)</span>
+        <span class="label">Operator</span><span class="value">HC&amp;D (on Oʻahu since 1908)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          Between <strong>Kāneʻohe</strong> and <strong>Kailua</strong> on the Windward side, Kapā‘a Quarry sits in the <strong>Kapā‘a Industrial</strong> area off Kapā‘a Quarry Road—HC&amp;D lists <strong>26 Kapaa Quarry Pl, Kailua, HI 96734</strong>. From here, trucks can reach <strong>Pali</strong>, <strong>Likelike</strong>, and <strong>H-3</strong> quickly to serve island jobs.
+        </p>
+        <h3>How do the aggregates get to the projects you use?</h3>
+        <p>
+          Basalt is quarried and processed on site into <strong>base course</strong>, <strong>graded stone</strong>, <strong>chips</strong>, and <strong>sands</strong>. Loads go by dump truck directly to job sites or to concrete/asphalt plants—HC&amp;D pairs Kapā‘a with a primary ready-mix plant at <strong>Sand Island</strong> and a satellite batch plant at <strong>Kapā‘a</strong> for efficient island coverage.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Island-made, close to the load.</strong> Kapā‘a helps HC&amp;D supply the majority of the aggregate that becomes Oʻahu’s <em>subbase</em>, <em>ready-mix concrete</em>, and <em>asphalt</em>—cutting reliance on imports and long-haul trucking.</p>
+        <p><strong>Continuity and jobs.</strong> The Kapā‘a operation has supported the construction market for <strong>50+ years</strong> with year-round work in quarrying, crushing, QC, dispatch, and driving—keeping projects moving in any season.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Break big rock into right-size rock.</strong> Crews extract basalt and run it through <strong>crushers</strong> and <strong>screens</strong> to hit gradations engineers specify (e.g., <em>3/4&quot; Base</em>, <em>#3/#4</em>, <em>#8 chips</em>, <em>concrete/masonry sands</em>).</p>
+        <p><strong>Load, weigh, and roll.</strong> Loaders fill trucks; <strong>scales</strong> record tonnage; <strong>dispatch</strong> slots deliveries so pours and paving don’t run out mid-job.</p>
+        <p><strong>Blend for purpose.</strong> Concrete plants blend <em>cement + water + admixtures + aggregate</em>; asphalt plants combine aggregate with <em>liquid asphalt</em>. The Kapā‘a + Sand Island pair shortens hauls and keeps fleets productive.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Aggregates + the rest: the choreography</h2>
+        <ul>
+          <li><strong>Roads & runways.</strong> Base course and asphalt stone are the structure beneath tires; steady quarry output keeps DOT/county paving on schedule.</li>
+          <li><strong>Buildings & utilities.</strong> Ready-mix depends on consistent sand/stone; local quarry + batch plants help crews hit slump/strength day after day.</li>
+          <li><strong>Island logistics.</strong> On-island sources reduce exposure to barge slots and mainland supply swings—useful after storms or during peak tourist seasons.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community, safety & environment</h2>
+        <ul>
+          <li><strong>Stormwater & watershed.</strong> Quarries in the Kapā‘a Stream watershed operate under Hawaiʻi’s <strong>NPDES industrial stormwater</strong> program with SWPPPs and monitoring tied to a <strong>2007 TMDL</strong> for TSS, nitrogen, and phosphorus—aimed at keeping muddy runoff and dust out of streams.</li>
+          <li><strong>Dust & traffic etiquette.</strong> Water trucks, wheel-wash, covered loads, speed control, and on-site signage manage dust and truck impacts around the industrial park.</li>
+          <li><strong>Private site.</strong> Active industrial property—no public access. Many “quarry views” you see online are from nearby ridges; stick to legal trails and stay well clear of boundaries.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>From town to Kapā‘a.</strong> HC&amp;D’s predecessors worked Pālolo and Mōʻiliʻili in the 1930s–40s, moving primary rock production to <strong>Kapā‘a in 1949</strong> as Honolulu urbanized; today’s pit spans <strong>~416 acres</strong>.</li>
+          <li><strong>Permitting & industrial hub.</strong> Decades of EIS and industrial-park development evolved Kapā‘a from a remote pit into a mixed industrial area anchored by quarrying.</li>
+          <li><strong>What’s ahead.</strong> Expect equipment upgrades, more telemetry/dispatch integration, and ongoing stormwater improvements to meet watershed targets while supplying Oʻahu’s build-out.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Kapā‘a Quarry is Oʻahu’s rock workhorse—turning Koʻolau basalt into base, stone, and sand for roads, runways, and buildings across the island.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

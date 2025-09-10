@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kawailoa Wind Farm | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Kawailoa is, why North Shore wind matters after dark, how modern turbines work (no jargon), and how wind coordinates with batteries, solar, and urban plants on Oʻahu." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Wind Power</span>
+      <h1>Kawailoa Wind Farm</h1>
+      <p class="lead">
+        North Shore trades turned into after-dark electricity—how the ridgeline turbines work, why their timing matters, and how wind plays with batteries, solar, and urban plants.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Kawailoa-Wind-Farm-1.jpg",
+              alt: "Ridgeline view of Kawailoa Wind Farm above Oʻahu’s North Shore with white turbines on mauka hills",
+              loading: "eager" %>
+        <figcaption>North Shore ridgeline — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Kawailoa-Wind-Farm-2.webp",
+              alt: "Substation and collection system routing Kawailoa wind power onto Oʻahu’s transmission backbone",
+              loading: "lazy" %>
+        <figcaption>Collection & substation — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Wind + batteries + the rest</a></li>
+          <li><a href="#community">Wildlife & community</a></li>
+          <li><a href="#backstory">A backstory — and the near future</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Resource</span><span class="value">Trade winds (NE)</span>
+        <span class="label">Primary role</span><span class="value">After-dark renewable</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Grid value</span><span class="value">Night & shoulder hours</span>
+        <span class="label">Integration</span><span class="value">Forecasting · Ramp control · Curtailment</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Wildlife measures</span><span class="value">Bats & seabirds: curtailment, lighting, habitat</span>
+        <span class="label">Public access</span><span class="value">Private pads (no public entry)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          Mauka of the <strong>North Shore</strong> between <strong>Haleʻiwa</strong> and <strong>Kahuku</strong>, the turbines sit on ridgelines above ranch lands. You’ll glimpse towers from Kamehameha Highway; closer views come from legal lookouts or inland roads where stopping is permitted. Turbine pads are on private property and not open to the public.
+        </p>
+        <h3>How does the electricity get to you?</h3>
+        <p>
+          Each turbine’s output flows through a collection system to a substation, steps up in voltage, and rides the transmission “freeway” toward Oʻahu’s load centers. Downstream substations reduce voltage again for neighborhoods, campuses, and shops.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          Wind often works after dark—right when solar fades but homes and businesses still need steady power. On trade-wind nights, Kawailoa can shoulder a meaningful slice of the evening, cutting fuel burn at urban thermal plants and lowering emissions.
+        </p>
+        <p class="callout"><strong>Not just megawatts—timing.</strong> The grid benefits most when clean power shows up at the right hours. Night and “shoulder” periods are where North Shore wind punches above its weight.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Catch the wind.</strong> Three blades act like airplane wings; lift turns the rotor.</p>
+        <p><strong>Make electricity.</strong> The rotor spins a shaft in the nacelle; gearbox and generator turn motion into power.</p>
+        <p><strong>Point & pitch.</strong> The nacelle yaws into the wind; blade pitch adjusts to sip more in a breeze and less in gusts.</p>
+        <p><strong>Move it to the grid.</strong> Cables drop inside the tower to a pad transformer, then to a substation that matches the island’s grid.</p>
+        <p><strong>Play nicely.</strong> Forecasts and controls smooth ramps; operators may curtail on purpose—for wildlife windows or when the grid doesn’t need all available wind.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Wind + batteries + the rest: the choreography</h2>
+        <p>
+          Think relay. <em>Solar</em> wins midday, <strong>batteries</strong> sprint after sunset, <strong>wind</strong> often cruises through the night, and <strong>urban thermal</strong> plants steady the baton during clouds, calm spells, or equipment trips. Kawailoa’s night-shift role lets fossil units work fewer, smarter hours.
+        </p>
+      </section>
+
+      <section id="community">
+        <h2>5) Wildlife & community (the North Shore promise)</h2>
+        <ul>
+          <li><strong>Hawaiian hoary bat (ʻōpeʻapeʻa).</strong> Low-wind curtailment windows, acoustic monitoring, and seasonal adjustments reduce risk.</li>
+          <li><strong>Seabirds.</strong> Shielded/minimized lighting, contrast choices, and operational limits cut attraction and collisions.</li>
+          <li><strong>Habitat support.</strong> Long-term agreements often fund restoration and predator control.</li>
+          <li><strong>Etiquette.</strong> Turbines are visible by design; noise is managed by setbacks/curtailment. Use legal turnouts and respect private ranch land—no pad access.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A backstory — and the near future</h2>
+        <p>
+          Modern wind on Oʻahu scaled up as the island sought to cut imported fuel and stabilize bills. Kawailoa leveraged North Shore winds, existing ranch infrastructure, and a transmission tie-in to the island backbone. As rooftop PV surged and a coal plant retired, operations shifted toward tighter choreography: sharper forecasting, bigger batteries, and refined curtailment that protects wildlife while sending the cleanest megawatts through.
+        </p>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Kawailoa is the North Shore’s quiet night-shift—turning trades into steady, after-dark electricity so Oʻahu burns less fuel, while batteries and urban plants glide through the gaps.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

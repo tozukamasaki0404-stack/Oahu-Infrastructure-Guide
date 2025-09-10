@@ -1,0 +1,106 @@
+<!-- app/views/tweets/visitor.html.erb -->
+<style>
+  :root{
+    --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E5E7EB;
+    --brand:#15803d;         /* emerald-600: ヘッダー/ナビの雰囲気に近い緑 */
+    --brand-dark:#166534;    /* hover用 */
+    --danger:#b91c1c;        /* 削除ボタン文字色 */
+    --danger-bg:#fff5f5;     /* 削除ボタン背景 */
+    --shadow:0 6px 18px rgba(2,6,23,.08); --radius:14px; --maxw:1100px;
+  }
+  .insights-wrap{max-width:var(--maxw);margin:0 auto;padding:20px 24px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}
+  .page-header h1{margin:0;font-size:clamp(1.4rem,1.2vw + 1rem,2rem)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;
+       border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;
+       cursor:pointer;font-weight:600}
+  .btn-primary{background:var(--brand);color:#fff;border-color:transparent;
+               box-shadow:0 2px 8px rgba(22,101,52,.25)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:transparent}
+  .btn-danger{border-color:#fecaca;background:var(--danger-bg);color:var(--danger)}
+  .tweets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+  .tweet-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+              box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+  .tweet-card__head{padding:12px 14px;border-bottom:1px solid var(--border);background:#f1fff5}
+  .tweet-card .title{font-weight:700}
+  .tweet-card .title .sep{margin:0 6px;color:var(--muted)}
+  .tweet-card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;color:var(--muted);font-size:.9rem}
+  .tweet-card .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;
+                     border:1px solid var(--border);background:#fff}
+  .tweet-card__body{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px}
+  .tweet-card__body .comment{margin:0;white-space:pre-wrap}
+  .tweet-card__body .thumb{width:240px;max-width:40vw}
+  .tweet-card__body .attached{width:100%;height:auto;border-radius:10px;border:1px solid var(--border)}
+  @media (max-width:720px){.tweet-card__body{grid-template-columns:1fr}.tweet-card__body .thumb{width:100%}}
+  .tweet-card__actions{display:flex;align-items:center;justify-content:space-between;
+                       padding:10px 14px;border-top:1px solid var(--border);background:#fafdfb}
+  .like-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+            border:1px solid #fda4af;background:#fff;color:#e11d48;cursor:pointer}
+  .like-btn i{line-height:1}
+  .like-btn.is-readonly{pointer-events:none;opacity:.65}
+  .link-group a{margin-right:6px}
+</style>
+
+<div class="insights-wrap">
+  <div class="page-header">
+    <h1>Visitor Insights</h1>
+    <%= link_to "New Post", new_tweet_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="tweets-grid">
+    <% @tweets.each do |t| %>
+      <article class="tweet-card">
+        <header class="tweet-card__head">
+          <div class="title">
+            <span class="facility"><%= t.facility %></span>
+            <span class="sep">•</span>
+            <span class="place"><%= t.place %></span>
+          </div>
+          <div class="meta">
+            <span class="badge"><%= t.user.email %></span>
+            <span class="badge"><%= t.genre %></span>
+            <span class="badge"><%= t.day %></span>
+          </div>
+        </header>
+
+        <div class="tweet-card__body">
+          <p class="comment"><%= t.comment %></p>
+
+          <% if t.image.attached? %>
+            <div class="thumb">
+              <%= image_tag t.image, class: "attached", alt: "", loading: "lazy" %>
+            </div>
+          <% end %>
+        </div>
+
+        <footer class="tweet-card__actions">
+          <div class="left-actions link-group">
+            <%= link_to "View Details", tweet_path(t.id), class: "btn btn-ghost" %>
+            <%= link_to "Edit", edit_tweet_path(t.id), class: "btn btn-ghost" %>
+            <%= button_to "Delete", tweet_path(t.id), method: :delete, class: "btn btn-danger",
+                  data: { confirm: "Delete this post?" } %>
+          </div>
+
+          <div class="right-actions">
+            <% if user_signed_in? %>
+              <% if current_user.already_liked?(t) %>
+                <%= button_to tweet_like_path(id: t.id, tweet_id: t.id), method: :delete, class: "like-btn" do %>
+                  <i class="fas fa-heart"></i><span><%= t.likes.count %></span>
+                <% end %>
+              <% else %>
+                <%= button_to tweet_likes_path(id: t.id, tweet_id: t.id), method: :post, class: "like-btn" do %>
+                  <i class="far fa-heart"></i><span><%= t.likes.count %></span>
+                <% end %>
+              <% end %>
+            <% else %>
+              <span class="like-btn is-readonly">
+                <i class="far fa-heart"></i><span><%= t.likes.count %></span>
+              </span>
+            <% end %>
+          </div>
+        </footer>
+      </article>
+    <% end %>
+  </div>
+</div>

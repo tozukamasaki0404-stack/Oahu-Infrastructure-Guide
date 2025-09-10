@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+   <meta charset="UTF-8">
+   <title></title>
+  </head>
+  <body>
+
+    <div class="hero">
+      <%= image_tag "hero.jpg",
+          class: "hero__img",
+          alt: "Oʻahu infrastructure montage",
+          sizes: "(max-width: 768px) 100vw, 1200px",
+          loading: "eager", decoding: "async" %>
+      
+
+      <div class="hero__content">
+        <div class="hero__inner">
+          <div class="hero__kicker">The system behind island life</div>
+          <h1 class="hero__title">Oʻahu’s Infrastructure</h1>
+          <div class="hero__actions">
+            <%= link_to "Browse by Area", tweets_index_path, class: "btn btn-primary" %>
+            <%= link_to "Browse by Facility Type", tweets_type_path, class: "btn btn-primary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="main-container">
+
+    <!-- Honolulu -->
+    <section class="region">
+      <h2 class="region__title"><span>Honolulu</span></h2>
+
+      <div class="card-grid">
+        <%= link_to tweets_sand_path, class: "card", aria: { label: "Sand Island WWTP" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Sand Island WWTP-Main.webp",alt: "Sand Island Wastewater Treatment Plant" %>
+          </div>
+          <div class="card__caption">Sand Island WWTP</div>
+        <% end %>
+
+        <%= link_to tweets_nu_path, class: "card", aria: { label: "Nuʻuanu Reservoirs " } do %>
+          <div class="card__thumb">
+            <%= image_tag "Nuuanu-Reservoir-Main.jpg",alt: "Nuuanu Reservoir" %>
+          </div>
+          <div class="card__caption">Nuʻuanu Reservoirs </div>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- Central Oʻahu -->
+    <section class="region">
+      <h2 class="region__title"><span>Central Oʻahu</span></h2>
+      <div class="card-grid">
+
+        <%= link_to tweets_waiau_path, class: "card", aria: { label: "Waiau Power Plant" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Waiau Power Plant-Main.jpg",alt: "Waiau Power Plant" %>
+          </div>
+          <div class="card__caption">Waiau Power Plant</div>
+        <% end %>
+
+        <%= link_to tweets_red_path, class: "card", aria: { label: "Red Hill Bulk Fuel Storage " } do %>
+          <div class="card__thumb">
+            <%= image_tag "Red Hill Bulk Fuel Storage-Main.jpg",alt: "Red Hill Bulk Fuel Storage" %>
+          </div>
+          <div class="card__caption">
+            Red Hill Bulk Fuel Storage
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- Leeward Oʻahu -->
+    <section class="region">
+      <h2 class="region__title"><span>Leeward Oʻahu</span></h2>
+      <div class="card-grid">
+
+        <%= link_to tweets_kahe_path, class: "card", aria: { label: "Kahe Power Plant" } do %>
+          <div class="card__thumb">
+             <%= image_tag "Kahe Power Plant-Main.jpg", alt: "Kahe Power Plant" %>
+          </div>
+          <div class="card__caption">Kahe Power Plant</div>
+        <% end %>
+
+
+        <%= link_to tweets_par_path, class: "card", aria: { label: "Par Hawaii Refinery" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Par Hawaiʻi Refinery-Main.jpg", alt: "Par Hawai‘i Refinery (Kapolei Refinery)" %>
+          </div>
+          <div class="card__caption">Par Hawai‘i Refinery</div>
+        <% end %>
+
+        <%= link_to tweets_hpower_path, class: "card", aria: { label: "H-POWER" } do %>
+          <div class="card__thumb">
+            <%= image_tag "H-POWER-Main.jpg", alt: "H-POWER Waste-to-Energy Plant" %>
+          </div>
+          <div class="card__caption">H-POWER</div>
+        <% end %>
+
+        <%= link_to tweets_kapolei_path, class: "card", aria: { label: "Kapolei Energy Storage" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Kapolei Energy Storage-Main.webp", alt: "Kapolei Energy Storage (Battery)" %>
+          </div>
+          <div class="card__caption">Kapolei Energy Storage</div>
+        <% end %>
+
+        <%= link_to tweets_honouliuli_path, class: "card", aria: { label: "Honouliuli WWTP" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Honouliuli WWTP-Main.jpg", alt: "Honouliuli Wastewater Treatment Plant" %>
+          </div>
+          <div class="card__caption">Honouliuli WWTP</div>
+        <% end %>
+
+        <%= link_to tweets_airgas_path, class: "card", aria: { label: "Airgas Network on Oʻahu" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Airgas Network on Oʻahu-Main.webp", alt: "Airgas Network on Oʻahu" %>
+          </div>
+          <div class="card__caption">Airgas Network on Oʻahu</div>
+        <% end %>
+
+        <%= link_to tweets_wai_path, class: "card", aria: { label: "Waimānalo Gulch Sanitary Landfill" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Waimānalo Gulch Sanitary Landfill-Main.jpg",alt: "Waimānalo Gulch Sanitary Landfill" %>
+          </div>
+          <div class="card__caption">Waimānalo Gulch Landfill</div>
+        <% end %>
+
+      </div>
+    </section>
+
+    <!-- North Shore -->
+    <section class="region">
+      <h2 class="region__title"><span>North Shore</span></h2>
+      <div class="card-grid">
+
+        <%= link_to tweets_kawailoa_path, class: "card", aria: { label: "Kawailoa Wind Farm" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Kawailoa Wind Farm-Main.jpg", alt: "Kawailoa Wind Farm" %>
+          </div>
+          <div class="card__caption">Kawailoa Wind Farm</div>
+        <% end %>
+
+      </div>
+    </section>
+
+    <!-- Windward Oʻahu -->
+    <section class="region">
+      <h2 class="region__title"><span>Windward Oʻahu</span></h2>
+      <div class="card-grid">
+
+        <%= link_to tweets_kane_path, class: "card", aria: { label: "Kāneʻohe–Kailua Regional WWTP & Deep Tunnel" } do %>
+          <div class="card__thumb">
+            <%= image_tag "Kailua WW Tunnel-Main.jpg", alt: "Kāneʻohe–Kailua WW Tunnel" %>
+          </div>
+          <div class="card__caption">Kailua WW Tunnel</div>
+        <% end %>
+
+        <%= link_to tweets_hc_path, class: "card", aria: { label: "HC&D Kapā‘a Quarry " } do %>
+          <div class="card__thumb">
+            <%= image_tag "HC&D Kapā‘a Quarry-Main.jpg", alt: "HC&D Kapā‘a Quarry" %>
+          </div>
+          <div class="card__caption">HC&D Kapā‘a Quarry</div>
+        <% end %>
+
+      </div>
+    </section>
+
+    <!-- UH System -->
+    <section class="region">
+      <h2 class="region__title"><span>UH System</span></h2>
+      <div class="card-grid">
+
+        <%= link_to tweets_uh_path, class: "card", aria: { label: "UH Mānoa Energy Lab" } do %>
+          <div class="card__thumb">
+            <%= image_tag "UH Mānoa Energy Lab-Main.jpg", alt: "UH Mānoa Energy Lab" %>
+          </div>
+          <div class="card__caption">UH Mānoa Energy Lab</div>
+        <% end %>
+
+      </div>
+    </section>
+
+
+    <section class="visitor-cta">
+      <%= link_to tweets_visitor_path, class: "cta-block", aria: { label: "Open Visitor Insights" } do %>
+        <div class="cta-copy">
+          <h2 class="cta-title">Visitor Insights</h2>
+          <p class="cta-sub">— Real reports from facility visits on Oʻahu</p>
+        </div>
+        <span class="cta-icon" aria-hidden="true">
+          <i class="fa-solid fa-circle-play"></i>
+        </span>
+      <% end %>
+    </section>
+
+    
+
+  </body>
+</html>

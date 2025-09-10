@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Waimānalo Gulch Sanitary Landfill | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where WGSL is, why it matters as Oʻahu’s last-stop landfill, how lined cells, leachate and gas systems work (no jargon), and what’s next as the City prepares a successor site." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Solid Waste</span>
+      <h1>Waimānalo Gulch Sanitary Landfill (WGSL)</h1>
+      <p class="lead">
+        Oʻahu’s last-stop landfill—taking what H-POWER can’t, under tighter stormwater and gas controls, while the City stands up ash recovery and a successor site.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Waimanalo-Gulch-Landfill-1.jpg",
+              alt: "Working face and lined cell at Waimānalo Gulch Sanitary Landfill inland of Ko Olina",
+              loading: "eager" %>
+        <figcaption>Working face & lined cell — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Waimanalo-Gulch-Landfill-2.jpg",
+              alt: "Stormwater berms, channels, and flare system managing runoff and landfill gas",
+              loading: "lazy" %>
+        <figcaption>Stormwater & flare system — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">WGSL + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Location</span><span class="value">92-460 Farrington Hwy, Kapolei</span>
+        <span class="label">Hours</span><span class="value">Daily 7:00–16:30 (holidays vary)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Throughput (typical)</span><span class="value">~90k t/yr MSW & special wastes</span>
+        <span class="label">H-POWER ash/residue</span><span class="value">~165k t/yr (monofill area)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Closure target</span><span class="value">Mar 2, 2028 (LUC)</span>
+        <span class="label">Next steps</span><span class="value">Successor site NW of Wahiawā; ash recovery ≥60%</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          On Oʻahu’s west side at <strong>92-460 Farrington Hwy, Kapolei</strong>, inland of Ko Olina and Campbell Industrial Park. WGSL is the City & County of Honolulu’s <strong>only municipal solid waste landfill</strong>, operated for the City by <strong>Waste Management</strong>. Business users need a City disposal account; most residents use <strong>transfer stations</strong> (WGSL is not a routine public drop-off).
+        </p>
+        <h3>How do the residuals get managed?</h3>
+        <p>
+          Honolulu burns what it can at <strong>H-POWER</strong> and buries what it must at WGSL. In a typical year, WGSL handles about <strong>90,000 tons</strong> of MSW/special wastes plus roughly <strong>165,000 tons</strong> of H-POWER ash and residue (managed in a permitted <strong>monofill area</strong>).
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Last stop in the system.</strong> When curbside or bulky waste can’t be combusted, WGSL is the <strong>only MSW safety valve</strong> on Oʻahu—crucial during storms or maintenance at other facilities.</p>
+        <p><strong>Aging but essential—on a clock.</strong> The State Land Use Commission approved continued operation but set a <strong>closure deadline of March 2, 2028</strong>, tied to the City identifying the <strong>next landfill site</strong> (the City announced a preferred location <strong>northwest of Wahiawā</strong> in late 2024).</p>
+        <p><strong>Less to bury, more to recover.</strong> The City is advancing an <strong>ash recovery project</strong> to process bottom ash, recover metals/aggregate, and <strong>divert ≥60%</strong> of ash from burial—extending life and shrinking future landfill needs.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Cells, liners, drains.</strong> The landfill is built in cells. Modern cells use <strong>double liners</strong> (geomembranes + clay/geo-composite) and <strong>leachate collection piping</strong> so liquids are pumped to tanks for treatment/disposal; older areas predate the double-liner standard.</p>
+        <p><strong>Keep stormwater out; keep leachate in.</strong> Berms, channels, and ponds route rainwater around the working face. Liquids that touch waste are collected as <strong>leachate</strong>. After storm-related releases in 2010–2011, EPA/DOH required upgrades under a <strong>2019 consent decree</strong>; EPA reported those <strong>completed in 2023</strong>.</p>
+        <p><strong>Gas collection & flaring.</strong> As waste decomposes, a <strong>landfill-gas (LFG)</strong> system (wells, headers, flare) captures and burns methane to reduce odors and climate impact.</p>
+        <p><strong>Daily operations.</strong> Trucks are weighed, waste is placed/compacted at the working face, and covered daily (soil or approved alternative). Ash/residue from H-POWER follow separate controls in the monofill area.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) WGSL + the rest: the choreography</h2>
+        <ul>
+          <li><strong>With H-POWER.</strong> Combustibles go to H-POWER; ash and residue return to WGSL. As ash recovery ramps, more metal/aggregate is reused and less ash needs burial.</li>
+          <li><strong>With the commercial network.</strong> Transfer stations, private haulers, and special-waste programs meter material into WGSL within permit hours and capacity; the City can seek extended hours during H-POWER outages.</li>
+          <li><strong>With the next landfill.</strong> Siting (Act 73 buffers, aquifer protection, community input) runs in parallel so the <strong>2028 closure</strong> does not leave a gap.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community & environment</h2>
+        <ul>
+          <li><strong>Stormwater & coast.</strong> The 2019 consent-decree upgrades (completed 2023) added infrastructure and monitoring after past storm breaches; WGSL now operates under updated <strong>stormwater/NPDES</strong> permits.</li>
+          <li><strong>Air & odors.</strong> The <strong>LFG collection/flare</strong> system reduces odors and methane; the City and operator file semi-annual air/LFG reports and log notable incidents.</li>
+          <li><strong>Access & rules.</strong> Industrial site—no unsecured public dumping. Business users need accounts; residents should use transfer stations or curbside service. <strong>Hours: 7:00–16:30</strong> (holiday schedules vary).</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>1987–2008.</strong> WGSL opened in 1987 under LUC special permits; later EIS work supported lateral expansions.</li>
+          <li><strong>2009–2013.</strong> Expansion and new stormwater diversions; storm breaches in 2010–2011 led to enforcement/settlements and subsequent upgrades; gas collection/flare was added/expanded.</li>
+          <li><strong>2019–2023.</strong> LUC set <strong>Mar 2, 2028</strong> as closure under the special permit; EPA/DOH consent-decree upgrades were <strong>completed in 2023</strong>.</li>
+          <li><strong>2024–2026.</strong> City identified a <strong>northwest Wahiawā</strong> site as the preferred successor (Dec 2024) and is permitting <strong>ash recovery</strong> targeting ≥60% diversion. Expect continued public process and commissioning of the recovery line.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          WGSL is Oʻahu’s last-stop safety valve—handling what H-POWER can’t, with upgraded stormwater and gas controls, while the City brings ash recovery and a new landfill online before 2028.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

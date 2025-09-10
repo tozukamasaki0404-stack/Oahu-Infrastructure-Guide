@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Par Hawaii Refinery (Kapolei) | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Kapolei’s refinery is, why it matters for Hawaiʻi’s energy security, how refining works (no jargon), and what the new renewable-fuels project adds." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Fuels</span>
+      <h1>Par Hawaii Refinery (Kapolei)</h1>
+      <p class="lead">
+        Hawaiʻi’s fuel hub in Campbell Industrial Park—one refinery, island-wide logistics, and a new renewable-fuels line to keep planes, ships, and everyday life moving.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Par-Hawaii-Refinery-2.jpg",
+              alt: "Aerial view of Par Hawaii’s Kapolei refinery in Campbell Industrial Park near Kalaeloa Harbor",
+              loading: "eager" %>
+        <figcaption>Kapolei refinery overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Par-Hawaii-Refinery-3.jpg",
+              alt: "Distillation and treating units with tanks and pipelines preparing gasoline, jet, diesel, marine fuel, and LPG",
+              loading: "lazy" %>
+        <figcaption>Distillation & treating units — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Fuels + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Refining capacity</span><span class="value">≈ 94,000 BPD</span>
+        <span class="label">On-site storage</span><span class="value">≈ 5.2 million bbl</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Products</span><span class="value">Gasoline · Jet · Diesel · Marine · LPG</span>
+        <span class="label">Logistics</span><span class="value">Pipelines (Oʻahu) + Barges (statewide)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">People</span><span class="value">~300 employees</span>
+        <span class="label">Renewables project</span><span class="value">Up to ~61 MM gal/yr RD/SAF</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          On Oʻahu’s west side in <strong>Campbell Industrial Park (Kapolei)</strong>, a short hop from <strong>Kalaeloa (Barbers Point) Harbor</strong>. The site anchors Hawaiʻi’s only operating refinery and ties into tanks, pipelines, and terminals around the islands.
+        </p>
+        <h3>How do the fuels get to you?</h3>
+        <p>
+          Crude and intermediate feedstocks arrive by ship to Kalaeloa and move by <strong>pipeline</strong> into the refinery. Finished products—<strong>gasoline, jet, diesel, marine fuel, LPG</strong>—flow out via pipelines on Oʻahu and by <strong>barge</strong> to neighbor-island harbors, then by <strong>truck</strong> to airports and service stations. Total on-site storage at Kapolei is about <strong>5.2 million barrels</strong> (with additional storage at Sand Island and neighbor-island terminals).
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          <strong>Energy security for an island state.</strong> Par Hawaii operates the state’s only refinery, supplying transportation, aviation, marine, military, and utility customers from on-island production instead of relying solely on imported finished fuels. About <strong>94,000 barrels/day</strong> of capacity sits here, backed by a statewide logistics network.
+        </p>
+        <p>
+          <strong>Jobs & capability.</strong> Roughly <strong>300 employees</strong> in Kapolei run the plant 24/7—operators, technicians, and engineers who keep the fuel supply steady through weather, shipping, or market swings.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Sort the liquids.</strong> In a tall <strong>distillation tower</strong>, crude oil is gently “unmixed” by boiling point—light ends (LPG), gasoline-range, jet/diesel-range, and heavier oils peel off at different trays.</p>
+        <p><strong>Clean and upgrade.</strong> Treaters and other units remove <strong>sulfur</strong> and impurities; <strong>reforming/blending</strong> tune octane and meet jet/diesel specs; heavy streams become marine fuel or other products.</p>
+        <p><strong>Blend & deliver.</strong> Finished fuels are blended to strict standards (especially tight for <strong>jet fuel</strong>), tested in the lab, then pushed to tanks, pipelines, barges, and trucks feeding airports, harbors, and stations. The facility has been <strong>continually upgraded</strong> since the 1970s to meet evolving standards and efficiency needs.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Fuels + the rest: the choreography</h2>
+        <ul>
+          <li><strong>Airports.</strong> Jet fuel from Kapolei keeps interisland and long-haul flights moving; proximity and logistics matter when schedules are tight.</li>
+          <li><strong>Highways & harbors.</strong> Gasoline/diesel supply retail networks（Hele/76）and commercial fleets; marine fuels support interisland shipping and harbor work.</li>
+          <li><strong>The grid & industry.</strong> LPG and other products serve specialty loads; the refinery coordinates with utilities and ports to keep energy flowing where it’s needed.</li>
+        </ul>
+        <p class="callout"><strong>In short:</strong> planes, ships, trucks, and emergency services share one coordinated supply chain centered on Kapolei.</p>
+      </section>
+
+      <section id="community">
+        <h2>5) Community &amp; environment</h2>
+        <p>
+          <strong>Compliance & upgrades.</strong> The Kapolei complex operates under state and federal air permits and installed additional pollution controls under a 2016 consent decree and subsequent actions during planned turnarounds.
+        </p>
+        <p>
+          <strong>Safety culture.</strong> Around-the-clock operations include continuous monitoring, maintenance turnarounds, and training—standard practice in modern refining.
+        </p>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Then.</strong> Built in <strong>1972</strong> within Campbell Industrial Park and a Foreign-Trade Zone to stabilize on-island fuel supply. Reconfigured over decades to meet tighter specs and local demand.</li>
+          <li><strong>Now/Next.</strong> Par Hawaii and parent Par Pacific are building the <strong>Hawaiʻi Renewables</strong> project at Kapolei to produce up to <strong>~61 million gallons/year</strong> of <strong>renewable diesel (RD)</strong>, <strong>sustainable aviation fuel (SAF)</strong>, renewable naphtha, and low-carbon LPG—via a joint venture with <strong>Mitsubishi Corporation</strong> and <strong>ENEOS</strong>. Construction is underway; design allows up to ~60% SAF depending on market needs.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Kapolei is Hawaiʻi’s fuel hub—one refinery, island-wide logistics, and a new renewable-fuels line-up to keep planes, ships, and everyday life moving.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

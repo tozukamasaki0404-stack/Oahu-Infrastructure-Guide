@@ -1,0 +1,98 @@
+<!-- app/views/devise/sessions/new.html.erb -->
+<style>
+  :root{
+    --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E5E7EB;
+    --brand:#15803d; --shadow:0 6px 18px rgba(2,6,23,.08);
+    --radius:14px; --maxw:640px;
+  }
+  /* 追加：すべての要素を border-box に */
+  *, *::before, *::after{ box-sizing:border-box; }
+
+  .auth-wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}
+  .page-header h1{margin:0;font-size:clamp(1.4rem,1.1vw + 1rem,2rem)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;
+       border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;font-weight:600}
+  .btn-primary{background:var(--brand);color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(22,101,52,.25)}
+  /* 変更：hover を無効化（見た目変化なし） */
+  .btn-primary:hover{background:var(--brand)}
+
+  .btn-ghost{background:transparent}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .field-row{display:flex;flex-direction:column;margin-top:12px}
+  .label{font-weight:700;margin-bottom:6px}
+
+  /* 重要：入力のはみ出し防止 */
+  .input{
+    width:100%; display:block; padding:10px 12px;
+    border:1px solid var(--border); border-radius:10px; background:#fff;
+  }
+  .input:focus{outline:2px solid var(--brand); outline-offset:2px}
+
+  .checkbox-row{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--text)}
+  .actions-row{display:flex;gap:10px;margin-top:16px}
+
+  .help-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .help-links a{border:1px solid var(--border);padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--text);background:#fff}
+  /* 変更：ヘルプリンクも hover 無し */
+  .help-links a:hover{background:#fff}
+
+  /* ▼ Card hover を完全に無効化（浮かない） */
+  .card{
+    transform: none !important;
+    transition: none !important;          /* アニメーション自体を切る */
+    box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+  }
+
+  .card:hover,
+  .card:focus,
+  .card:active,
+  .card:focus-within,
+  a.card:hover,
+  a.card:focus,
+  a.card:active{
+    transform: none !important;
+    box-shadow: var(--shadow) !important;
+  }
+
+</style>
+
+<div class="auth-wrap">
+  <div class="page-header">
+    <h1>Log in</h1>
+    <%= link_to "Back to Posts", tweets_visitor_path, class: "btn btn-ghost" rescue "" %>
+  </div>
+
+  <section class="card" aria-label="Login form">
+    <h2 class="muted" style="margin:0 0 6px">Welcome back</h2>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="field-row">
+        <%= f.label :email, class:"label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"input" %>
+      </div>
+
+      <div class="field-row">
+        <%= f.label :password, class:"label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class:"input" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="checkbox-row">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me %>
+        </div>
+      <% end %>
+
+      <div class="actions-row">
+        <%= f.submit "Log in", class:"btn btn-primary" %>
+      </div>
+    <% end %>
+
+    <div class="help-links">
+      <%= render "users/shared/links" %>
+    </div>
+  </section>
+</div>
+

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Waiau Power Plant | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Waiau is, why it matters for Honolulu’s evening grid, how it works, and how it blends with solar, wind, and big batteries." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Power</span>
+      <h1>Waiau Power Plant (WPP)</h1>
+      <p class="lead">
+        Honolulu’s in-town stabilizer—close to the island’s biggest loads, quick to steady voltage and frequency, and able to hold firm capacity through long evenings.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Waiau-Power-Plant-1.jpg",
+              alt: "Waiau Power Plant seen from near Pearl Harbor with stacks and compact buildings along Kamehameha Highway",
+              loading: "eager" %>
+        <figcaption>Waiau overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Waiau-Power-Plant-2.jpg",
+              alt: "Turbine-generator and control systems representing Waiau’s fast local voltage and frequency support",
+              loading: "lazy" %>
+        <figcaption>Turbine & controls — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#blend">Waiau + solar/wind + big batteries</a></li>
+          <li><a href="#history">Short history</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Grid position</span><span class="value">Near Honolulu / Pearl Harbor</span>
+        <span class="label">Primary role</span><span class="value">Urban stabilizer (voltage & frequency)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Evening duty</span><span class="value">Firm capacity after dark</span>
+        <span class="label">Daytime pattern</span><span class="value">Lower output during strong solar</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Integration</span><span class="value">Coordinates with PV, wind, & BESS</span>
+        <span class="label">Neighborhood</span><span class="value">Aiea / Pearl City corridor</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          Waiau sits on the inland side of <strong>Kamehameha Highway</strong> in the <strong>Pearl City / ʻAiea</strong> area, close to <strong>Pearl Harbor</strong>. From shoreline parks you can see the tall stacks and the compact cluster of buildings tucked into the urban landscape—by design, it’s right next to Oʻahu’s biggest neighborhoods and businesses.
+        </p>
+        <h3>How does the electricity get to you?</h3>
+        <p>
+          Think of Waiau as a busy on-ramp feeding the island’s freeway of power lines. Transmission carries high-voltage power out; substations lower it; neighborhood lines deliver it to lights, fridges, elevators, and trains. Being near the load center means short distances and quick impact when the grid needs a nudge.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>Fast, local support.</strong> Close to Honolulu and the H-1 corridor, Waiau can quickly adjust voltage and frequency where demand is heaviest—small corrections ripple through the city grid immediately.</p>
+        <p><strong>Firm capacity after dark.</strong> As solar fades and wind drifts, batteries handle fast ramps for minutes to hours. Waiau’s units can hold steady through the long evening stretch, keeping pumps, hospitals, rail operations, data centers, and neighborhoods calm and predictable.</p>
+        <p class="callout"><strong>Not “either/or.”</strong> The grid needs stable megawatts at the right place and time. Waiau complements renewables and storage so Oʻahu can add clean power without flicker or outages.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works</h2>
+        <p><strong>Make steam.</strong> Fuel heats boiler tubes carrying ultra-pure water, creating high-pressure steam—an industrial kettle on a grand scale.</p>
+        <p><strong>Spin a turbine.</strong> Steam pushes turbine blades; the shaft spins a generator; guided electricity flows onto the island’s grid.</p>
+        <p><strong>Cool & recycle.</strong> Steam is condensed back to water in a condenser and pumped to the boiler again.</p>
+        <p><strong>Control & safety.</strong> Sensors watch temps, pressures, fuel quality, emissions, and vibration. Operators adjust firing and valves to keep frequency clean, with permits setting air, water, and noise limits appropriate for a dense neighborhood.</p>
+      </section>
+
+      <section id="blend">
+        <h2>4) Waiau + solar/wind + big batteries</h2>
+        <p>
+          Picture a relay: <em>solar</em> wins midday; <em>batteries</em> sprint after sunset; <em>wind</em> often carries the night; <strong>Waiau</strong> is the reliable anchor near town—able to hold pace for hours and step in when weather underperforms or events spike demand. On clear days Waiau idles low; as batteries taper, it cruises through the night. On cloudy afternoons Waiau fills the gap earlier; during windy nights it stays synchronized to instantly cover dips. The goal isn’t to run it flat-out—it’s to blend it so fuel use falls while the system stays graceful.
+        </p>
+      </section>
+
+      <section id="history">
+        <h2>5) Short history—Oʻahu’s “in-town” workhorse</h2>
+        <p>
+          Built where population and industry cluster, Waiau was sited near the load so wires are short and control is fast. Over decades, controls, burners, and safety systems were modernized. As coal retired and rooftop PV surged, Waiau shifted from mostly steady output to <strong>flexible duty</strong>: lower on bright afternoons, higher through evenings, ready for cloudy streaks and unexpected surges. That flexibility—more than sheer size—is what the modern grid buys from Waiau.
+        </p>
+      </section>
+
+      <section id="community">
+        <h2>6) Community & environment—living next to a plant</h2>
+        <p>
+          Schools, condos, shops, parks, and freeways sit close by, so operating discipline is high. Fuel handling, stack limits, noise, and water use are monitored under state and federal rules. Stacks are visible; some days a light plume is noticeable—mainly water vapor plus combustion products within permitted limits (humid days look “whiter”).
+        </p>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Waiau is the city’s steady hand—near the load center, fast on voltage and frequency, and able to hold the long evening—partnering with solar, wind, and batteries to keep Oʻahu reliable while cutting fuel use.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

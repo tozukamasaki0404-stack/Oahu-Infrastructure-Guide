@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  place: MyString
+  genre: MyString
+  day: 2025-08-06
+  comment: MyText
+
+two:
+  place: MyString
+  genre: MyString
+  day: 2025-08-06
+  comment: MyText

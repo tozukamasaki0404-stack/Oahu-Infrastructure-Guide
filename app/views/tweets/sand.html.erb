@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sand Island Wastewater Treatment Plant | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Honolulu’s largest wastewater plant—what it is, why it matters, how it works, and the upgrade to full secondary treatment by 2035." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* ========= Theme (match top page here) ========= */
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+
+    /* ========= Layout ========= */
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* ========= On-page cards (ToC + stats) ========= */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* ========= NEW: two-up photo block ========= */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){
+      .photo-duo figure{grid-column:span 12}
+    }
+
+    /* ========= Article ========= */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    /* ========= A11y ========= */
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Wastewater</span>
+      <h1>Sand Island Wastewater Treatment Plant (SIWWTP)</h1>
+      <p class="lead">
+        Honolulu’s largest wastewater plant—what it is, why it matters, how it works, and the once-in-a-generation upgrade to full secondary treatment by 2035.
+      </p>
+    </header>
+
+    <!-- NEW: Two photos (replace src, credit) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Sand-Island-WWTP-1.webp",
+              alt: "Overview of Sand Island WWTP from the waterfront, showing primary clarifiers and plant layout",
+              loading: "eager" %>
+        <figcaption>
+          Sand Island WWTP overview — Photo: <a href="#" rel="noopener">Your credit</a>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <%= image_tag "Sand-Island-WWTP-2.png",
+              alt: "UV disinfection channels treating effluent prior to the deep-ocean outfall",
+              loading: "lazy" %>
+        <figcaption>
+          UV disinfection channels — Photo: <a href="#" rel="noopener">Your credit</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Sand Island + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Average flow</span><span class="value">~56 MGD</span>
+        <span class="label">Design / Peak</span><span class="value">90 MGD / 200 MGD</span>
+        <span class="label">Outfall capacity</span><span class="value">270 MGD</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Outfall distance / depth</span><span class="value">12,518 ft / ~240 ft</span>
+        <span class="label">Upgrade milestone</span><span class="value">Full secondary by 2035</span>
+        <span class="label">Phase 1</span><span class="value">20-MGD MBR (R-1)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Solids modernization</span><span class="value">$174M</span>
+        <span class="label">Program scale</span><span class="value">≈ $2.5B</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          On the makai edge of Honolulu’s industrial waterfront at <strong>Sand Island</strong>,
+          the SIWWTP serves metropolitan Honolulu—roughly <strong>Kuliʻouʻou to Salt Lake</strong>—an area that generates
+          <strong>more than 55% of Oʻahu’s wastewater</strong>. It’s the <strong>largest treatment plant in Hawaiʻi</strong>,
+          built in the late 1970s and expanded many times since. Treated effluent goes to sea through a
+          <strong>deep-ocean outfall</strong> about <strong>12,518 feet</strong> (≈2.3 miles) offshore at ~240 feet average depth.
+        </p>
+
+        <h3>Where does the wastewater go and return?</h3>
+        <p>
+          From homes, campuses, and businesses, wastewater travels by <strong>gravity sewers and pump stations</strong> to Sand Island.
+          After treatment (see below), disinfected effluent is carried through the <strong>84-inch outfall</strong> to Mamala Bay; solids are processed
+          on site into <strong>pelletized biosolids</strong> used by golf courses, farms, and landscapers. Today the plant averages <strong>~56 MGD</strong> on a design of <strong>90 MGD</strong> (with <strong>200 MGD</strong> peak wet-weather capacity and <strong>270 MGD</strong> outfall capacity).
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p><strong>It’s the backbone for urban Honolulu.</strong> One facility quietly handles over half of Oʻahu’s flow, keeping Waikīkī, Downtown, Kalihi, Mānoa, and nearby neighborhoods healthy and open for business every day.</p>
+        <p><strong>It’s in a once-in-a-generation upgrade.</strong> Under a <strong>2010 federal consent decree</strong>, Honolulu must bring Sand Island up to <strong>full secondary treatment by Dec 31, 2035</strong>. The city’s program is underway now, with Phase 1 centered on a <strong>20-MGD membrane bioreactor (MBR)</strong>—designed to produce <strong>R-1 recycled water</strong>—followed by a larger Phase 2 expansion to reach the remaining flows. Total program value is about <strong>$2.5 billion</strong>.</p>
+        <p class="callout"><strong>Public health guardrail.</strong> Disinfection and continuous monitoring protect nearshore waters; when bacteria spikes occur, the city increases sampling and issues advisories until levels return to normal—most recently reaffirmed in <strong>July 2025</strong>.</p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Screen &amp; settle.</strong> At the headworks, screens remove rags and debris; grit systems take out sand and small stones so equipment isn’t chewed up. The flow then enters large <strong>primary clarifiers</strong>, where heavier solids settle and floatables are skimmed. Over the years SIWWTP has operated as <em>“primary-plus”</em> (chemically enhanced primary treatment) to boost removal before disinfection.</p>
+        <p><strong>Disinfect.</strong> Honolulu selected <strong>UV disinfection</strong> for Sand Island—building what engineers described as the <strong>largest primary-effluent UV facility</strong> of its kind to reliably meet bacterial limits without storing chlorine on site.</p>
+        <p><strong>Out to deep water.</strong> Disinfected effluent flows through the <strong>84-inch deep-ocean outfall</strong> to a diffuser in Mamala Bay (≈2.3 miles offshore / ~240 ft deep), where it is rapidly diluted by currents. The outfall’s depth and diffuser performance are part of the plant’s permit and monitoring program.</p>
+        <p><strong>Solids become pellets.</strong> Primary solids are thickened and sent to an <strong>in-vessel bioconversion</strong> system that produces <strong>Granulite</strong> pellets for beneficial use—reducing landfill reliance and trucking. A <strong>$174 million</strong> modernization of this system is in construction.</p>
+        <p><strong>Next: real secondary treatment.</strong> Phase 1’s <strong>MBR (20 MGD)</strong> is slated to deliver <strong>R-1 quality</strong> water as early as <strong>2026</strong>, with Phase 2 taking the plant the rest of the way to <strong>full secondary by 2035</strong>.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Sand Island + the rest: the choreography</h2>
+        <ul>
+          <li><strong>With Honouliuli WWTP.</strong> Honouliuli (West Oʻahu) already has secondary treatment and reclaimed-water systems; Sand Island’s new MBR adds similar capabilities to the urban side, so <strong>both ends of the island</strong> can curb ocean discharges, build reuse, and ride out storms.</li>
+          <li><strong>With the collection system.</strong> SIWWTP is the terminus of a <strong>citywide web of pump stations and force mains</strong>. During storms, that network and Sand Island’s <strong>200-MGD peak capacity</strong> keep flows moving and <strong>minimize overflows</strong>.</li>
+          <li><strong>With the nearshore ocean.</strong> Because the diffuser sits <strong>below safe diving depths</strong>, parts of the monitoring are done with <strong>ROV inspections</strong> plus water-quality sampling to verify dilution and bacterial compliance offshore.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community & environment</h2>
+        <ul>
+          <li><strong>Permit + oversight.</strong> SIWWTP operates under <strong>NPDES permit HI0020117</strong> and historically held a <strong>Clean Water Act §301(h) ocean-discharge variance</strong>; that era is ending as the city builds out secondary treatment per the 2010 settlement.</li>
+          <li><strong>Keeping the neighborhood livable.</strong> Recent environmental documents cover <strong>odor control</strong> upgrades, <strong>solids handling</strong> improvements, and site work to keep plant impacts in check as construction proceeds.</li>
+          <li><strong>When advisories happen.</strong> If a daily bacteria test exceeds the permit limit, the city posts <strong>shoreline warnings</strong> and increases sampling until results normalize—then publicly reports status.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>1970s–1980s.</strong> Sand Island came online <strong>1976–1980</strong> as Honolulu’s main urban plant with a deep-ocean outfall. The original facility was much smaller (≈<strong>7.5 MGD</strong> in early phases) before later expansions.</li>
+          <li><strong>1990s–2000s.</strong> The city pursued and maintained a <strong>301(h) variance</strong> for primary treatment with ocean discharge, paired with monitoring and periodic upgrades. UV disinfection and capacity/HEADWORKS projects followed.</li>
+          <li><strong>2010 consent decree.</strong> Honolulu agreed to fix collection-system bottlenecks and upgrade to secondary at both major plants—Honouliuli first, <strong>Sand Island by 2035</strong>.</li>
+          <li><strong>2024–2028 construction window.</strong> The city broke ground on <strong>$174 million</strong> in solids/bioconversion improvements and advanced design for the MBR and related works; the overall <strong>$2.5 billion</strong> program is a major local buildout.</li>
+          <li><strong>2030s outcome.</strong> With <strong>secondary treatment + reuse</strong>, Sand Island will shift from “disinfected primary to ocean” toward higher-quality effluent and <strong>R-1 recycled water</strong>, reducing loads to Mamala Bay.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Sand Island is Honolulu’s quiet workhorse—handling over half the island’s flow today and transforming into a secondary-treatment + reuse hub that lightens Mamala Bay’s load tomorrow.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

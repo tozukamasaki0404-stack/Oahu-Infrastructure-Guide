@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>H-POWER (Waste-to-Energy) | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where H-POWER is, why it matters for Oʻahu’s waste and energy, how it turns trash into electricity, and how it works with solar, wind, and batteries." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Waste & Energy</span>
+      <h1>H-POWER (Waste-to-Energy)</h1>
+      <p class="lead">
+        Oʻahu’s trash-to-power plant in Kapolei—reducing landfill needs, recovering metals, and delivering firm electricity that pairs with solar, wind, and big batteries.
+      </p>
+    </header>
+
+    <!-- Two photos (place images in app/assets/images/ or a subfolder) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "H-POWER-2.jpg",
+              alt: "H-POWER facility in Campbell Industrial Park with tipping hall, boiler building, and stack complex",
+              loading: "eager" %>
+        <figcaption>H-POWER overview — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "H-POWER-1.jpg",
+              alt: "Turbine-generator and emissions-control systems turning waste heat into electricity within permit limits",
+              loading: "lazy" %>
+        <figcaption>Turbine & controls — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">H-POWER + solar + wind + batteries</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Contract capacity</span><span class="value">≈ 73 MW (export)</span>
+        <span class="label">Technical max</span><span class="value">Up to ~90 MW</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Waste throughput</span><span class="value">Capable ~3,000 TPD · Typical ~2,000 TPD</span>
+        <span class="label">Diversion</span><span class="value">Volume ↓ ~90% · Weight ↓ ~75%</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Metals recovered</span><span class="value">~20k t/yr ferrous · ~2.5k t/yr non-ferrous</span>
+        <span class="label">Sludge co-firing</span><span class="value">Since 2015 (~40k t/yr incl. bulky)</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          In <strong>Campbell Industrial Park (Kapolei)</strong> at <strong>91-174 Hanua Street</strong>. H-POWER is owned by the City & County of Honolulu and run 24/7 under contract to process Oʻahu’s municipal solid waste and sell electricity to the island grid.
+        </p>
+        <h3>How does the electricity get to you?</h3>
+        <p>
+          Trucks bring trash → the plant makes steam → a turbine-generator makes power. Contract output is about <strong>73 MW</strong> to the grid (with capability up to <strong>~90 MW</strong> after the third-boiler expansion). Power flows onto the island’s high-voltage “freeway,” then through substations and neighborhood lines to homes and businesses.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          <strong>Two jobs, one plant.</strong> H-POWER handles up to <strong>~3,000 tons/day</strong> of trash (typically ~2,000 TPD), cutting landfill volume by roughly <strong>90%</strong> and supplying up to <strong>~10%</strong> of Oʻahu’s electricity in a given year. It’s one of Hawaiʻi’s largest sources of <strong>firm renewable</strong> power—steady output that doesn’t depend on sun or wind.
+        </p>
+        <p>
+          <strong>Less to landfill, more to recycle.</strong> Most of what reaches <strong>Waimānalo Gulch Sanitary Landfill</strong> today is ash left after energy recovery. Metals are pulled out for recycling, and the city is pursuing ash-processing so even more material avoids landfill.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Make steam from trash.</strong> Mixed municipal waste is combusted in <strong>mass-burn water-wall boilers</strong>. Heat turns ultra-pure water into high-pressure steam—think a giant steel kettle made of tubes.</p>
+        <p><strong>Spin a turbine.</strong> Steam pushes a turbine connected to a generator to make AC power for the grid.</p>
+        <p><strong>Cool & clean.</strong> After doing work, steam is condensed back to water and recycled. <strong>Flue-gas controls</strong> and continuous monitoring keep emissions within permit limits. Combustion reduces volume by about <strong>90%</strong> and weight by about <strong>75%</strong>. Magnets and eddy-current systems recover roughly <strong>20,000 tons/year</strong> of ferrous and <strong>~2,500 tons/year</strong> of non-ferrous metals.</p>
+        <p><strong>Extra streams.</strong> Since <strong>2015</strong> the plant also injects dewatered sewage sludge into the mass-burn unit—diverting about <strong>40,000 tons/year</strong> (sludge + bulky waste) from landfill and making more electricity.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) H-POWER + solar + wind + batteries: the choreography</h2>
+        <p>
+          <em>Midday</em>: solar does the heavy lifting; H-POWER keeps a steady baseline while recovering energy from daily trash. <em>Sunset ramp</em>: big batteries sprint through the steepest part of the “duck curve”; H-POWER holds firm so the grid doesn’t wobble. <em>Night</em>: wind often carries the hours; if trades ease or a line trips, firm plants—including H-POWER—help hold frequency and voltage while batteries provide fast response. Team play lets the island cut fuel use without sacrificing reliability.
+        </p>
+      </section>
+
+      <section id="community">
+        <h2>5) Community &amp; environment</h2>
+        <ul>
+          <li><strong>Landfill diversion & metals.</strong> Recent years: roughly <strong>750,000 tons/year</strong> managed, up to <strong>73 MW</strong> exported, and around <strong>25,000 tons</strong> of metals recovered that curbside recycling misses.</li>
+          <li><strong>Where the rest goes.</strong> Remaining ash and special wastes are landfilled at <strong>Waimānalo Gulch</strong>; an <strong>ash recycling project</strong> aims to treat and reuse a large share of bottom ash and capture more metal fines.</li>
+          <li><strong>Public education.</strong> The City runs <strong>“Tour de Trash”</strong> visits (space-limited) that include H-POWER to show how Oʻahu handles waste and energy.</li>
+        </ul>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what changed in 2012</h2>
+        <ul>
+          <li><strong>1990.</strong> H-POWER begins service.</li>
+          <li><strong>2012 expansion.</strong> A third boiler added roughly <strong>900 TPD</strong> of capacity (to about <strong>3,000 TPD</strong> total) and boosted generation up to <strong>~90 MW</strong>. Today you’ll see both numbers: <strong>~73 MW</strong> typical export (contract) and up to <strong>~90 MW</strong> technical maximum under good conditions.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          H-POWER turns Oʻahu’s trash into steady, firm electricity—shrinking landfill needs, recovering metals, and giving solar, wind, and batteries a reliable teammate after dark.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

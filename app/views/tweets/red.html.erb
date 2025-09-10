@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Red Hill Bulk Fuel Storage | Hawaii Infrastructure Guide</title>
+  <meta name="description" content="Where Red Hill is, why it mattered for decades, what happened in 2021, how the gravity-fed system worked, and how closure and cleanup are proceeding." />
+  <style>
+    :root{
+      --bg:#F7FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --brand:#0EA5E9; --brand-ink:#075985; --border:#E5E7EB;
+      --maxw:78ch; --radius:16px; --shadow:0 8px 24px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin-inline:auto;padding:24px}
+
+    header.article-header{max-width:var(--maxw);margin:0 auto 8px}
+    .kicker{font-weight:700;color:var(--brand-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(1.9rem,2.4vw+1rem,2.6rem);line-height:1.2;margin:.3rem 0 .5rem}
+    .lead{color:var(--muted);margin:.4rem 0 1rem;font-size:clamp(1rem,.3vw+1rem,1.125rem)}
+
+    /* On-page cards */
+    .oncards{display:grid;gap:12px;margin:8px auto 20px;max-width:var(--maxw);
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+    .toc h2{margin:.1rem 0 8px;font-size:1rem}
+    .toc ol{margin:0;padding-left:18px}
+    .toc a{color:inherit}
+    .stat{display:flex;flex-direction:column;gap:6px}
+    .stat .label{color:var(--muted);font-size:.8rem}
+    .stat .value{font-weight:700;font-size:1.05rem}
+
+    /* Two-up photos */
+    .photo-duo{max-width:var(--maxw);margin:8px auto 22px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+    .photo-duo figure{grid-column:span 6;background:#fff;border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:0}
+    .photo-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
+    .photo-duo figcaption{padding:8px 10px;color:var(--muted);font-size:.85rem;
+      border-top:1px solid var(--border);background:#FAFBFC}
+    @media (max-width: 720px){ .photo-duo figure{grid-column:span 12} }
+
+    /* Article */
+    article{max-width:var(--maxw);margin:0 auto;background:var(--surface);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+    section{padding:18px 0;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    h2{font-size:clamp(1.2rem,.4vw+1.1rem,1.5rem);line-height:1.3;margin:0 0 .25rem}
+    h3{font-size:1rem;margin:.35rem 0 .25rem;color:var(--muted)}
+    p{margin:.4rem 0 .9rem}
+    ul{margin:.25rem 0 .9rem;padding-left:1.2rem}
+    li+li{margin-top:.25rem}
+    .callout{border-left:4px solid var(--brand);background:#F0FAFF;padding:12px 14px;border-radius:10px}
+    .takeaway{font-size:1.05rem;font-weight:600;padding:14px 16px;border:1px dashed var(--brand);
+      border-radius:var(--radius);background:#F0FAFF}
+
+    :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+      /* ▼ Card hover を完全に無効化（浮かない） */
+    .card{
+      transform: none !important;
+      transition: none !important;          /* アニメーション自体を切る */
+      box-shadow: var(--shadow) !important;  /* 影も一定に固定 */
+    }
+
+    .card:hover,
+    .card:focus,
+    .card:active,
+    .card:focus-within,
+    a.card:hover,
+    a.card:focus,
+    a.card:active{
+      transform: none !important;
+      box-shadow: var(--shadow) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="article-header" role="banner">
+      <span class="kicker">Fuels</span>
+      <h1>Red Hill Bulk Fuel Storage</h1>
+      <p class="lead">
+        Beneath Red Hill ridge above Pearl Harbor, a World War II–era complex of 20 deep underground tanks once held strategic fuel; after the 2021 water crisis it’s now a closure and cleanup mission under tight oversight.
+      </p>
+    </header>
+
+    <!-- Two photos (place images appropriately; app/assets/images/ など) -->
+    <section class="photo-duo" aria-label="Facility photos">
+      <figure>
+        <%= image_tag "Red-Hill-Bulk-Fuel-Storage-1.avif",
+              alt: "Red Hill ridge area near Joint Base Pearl Harbor–Hickam; portals and support buildings at the hillside entry",
+              loading: "eager" %>
+        <figcaption>Red Hill ridge & entry — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+      <figure>
+        <%= image_tag "Red-Hill-Bulk-Fuel-Storage-2.jpg",
+              alt: "Access tunnel with pipelines that historically carried fuel downhill toward Pearl Harbor piers",
+              loading: "lazy" %>
+        <figcaption>Access tunnel & pipelines — Photo: <a href="#" rel="noopener">Your credit</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- Local ToC + quick facts -->
+    <div class="oncards" aria-label="Page navigation and quick facts">
+      <nav class="card toc" aria-label="On this page">
+        <h2 class="sr-only">On this page</h2>
+        <ol>
+          <li><a href="#where">Where is it?</a></li>
+          <li><a href="#why">Why does it matter?</a></li>
+          <li><a href="#how">How it works </a></li>
+          <li><a href="#choreo">Fuels + the rest</a></li>
+          <li><a href="#community">Community & environment</a></li>
+          <li><a href="#backstory">A quick backstory — and what’s next</a></li>
+          <li><a href="#takeaway">The one-line takeaway</a></li>
+        </ol>
+      </nav>
+      <div class="card stat" aria-label="Quick stats">
+        <span class="label">Tank count · capacity</span><span class="value">20 × ~12.5 MG ≈ ~250 MG</span>
+        <span class="label">Tank geometry</span><span class="value">~100 ft dia · ~250 ft tall</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Pipelines</span><span class="value">3 lines · ~2.5 miles to piers</span>
+        <span class="label">Era</span><span class="value">Wartime build (1940s)</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Status</span><span class="value">Defueled (2023–2024) · Closure (2025→)</span>
+        <span class="label">2021 impact</span><span class="value">Navy water system users affected</span>
+      </div>
+    </div>
+
+    <article id="content" role="article">
+      <section id="where">
+        <h2>1) Where is it?</h2>
+        <p>
+          The complex sits <strong>under Red Hill ridge</strong> just inland of Honolulu, above <strong>Joint Base Pearl Harbor–Hickam</strong>. Carved into basalt, it consists of <strong>20 steel-lined tanks</strong> set vertically in mined caverns. Each holds roughly <strong>12.5 million gallons</strong>, giving a design total near <strong>250 million gallons</strong>. A lower access tunnel carries <strong>three pipelines</strong> about <strong>2.5 miles</strong> downhill to fueling points at Pearl Harbor.
+        </p>
+
+        <h3>How do the fuels get to you?</h3>
+        <p>
+          Historically, stored fuel flowed by gravity through those pipelines to Navy piers and pumping stations for ships and aircraft. Today, after defueling and shutdown orders, bulk fuels move through <strong>commercial logistics</strong>—refinery and harbor terminals, pipelines, barges, and trucks—rather than Red Hill’s tank farm.
+        </p>
+      </section>
+
+      <section id="why">
+        <h2>2) Why does it matter?</h2>
+        <p>
+          For decades Red Hill underpinned Pacific operations by keeping strategic quantities of jet and marine fuels close to Pearl Harbor. That changed in <strong>2021</strong>, when a release reached the Navy drinking-water system, affecting tens of thousands of users and triggering an emergency response, long remediation, and ultimately a pivot to defueling and closure. The episode reshaped how Hawaiʻi and federal agencies view large underground fuel near the island’s aquifer.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>3) How it works </h2>
+        <p><strong>Carved into the hill.</strong> Each tank is a tall steel-lined cylinder encased in concrete inside a mined chamber—hidden within the ridge rather than sitting on the surface.</p>
+        <p><strong>Gravity to the harbor.</strong> A lower tunnel carries pipelines that drop toward Pearl Harbor so fuel could flow downhill to piers and terminals—one reason the site was placed <em>uphill</em> of the base.</p>
+        <p><strong>Operations &amp; monitoring.</strong> In normal service, pumps, valves, and gauges transferred and measured volumes. In closure, teams are <strong>venting, cleaning, and inerting</strong> tanks and piping ahead of physical decommissioning.</p>
+      </section>
+
+      <section id="choreo">
+        <h2>4) Fuels + the rest: the choreography</h2>
+        <ul>
+          <li><strong>Then.</strong> Red Hill buffered Navy demand swings while Oʻahu’s <strong>refinery + terminals</strong> served civilian markets.</li>
+          <li><strong>Now.</strong> With Red Hill defueled, Oʻahu relies on <strong>Kapolei refinery</strong> and statewide terminals, moving fuel by <strong>pipelines and barges</strong>—a system that has adapted to the change.</li>
+        </ul>
+      </section>
+
+      <section id="community">
+        <h2>5) Community &amp; environment</h2>
+        <p>
+          The 2021 incident led to an interagency effort to flush, test, and restore the affected water system and to protect the aquifer. Oversight and communications continue among federal and state regulators as closure proceeds. Separate from closure, long-term <strong>soil and groundwater remediation</strong> will track and treat any contamination plumes over time.
+        </p>
+      </section>
+
+      <section id="backstory">
+        <h2>6) A quick backstory — and what’s next</h2>
+        <ul>
+          <li><strong>Built (1940s).</strong> A secret wartime project: 20 underground tanks linked to Pearl Harbor; later recognized as a civil engineering landmark.</li>
+          <li><strong>Crisis (2021).</strong> Jet fuel reached the base water system, prompting emergency orders to <strong>defuel and close</strong>.</li>
+          <li><strong>Defueling (2023–2024).</strong> A joint task force removed approximately <strong>100+ million gallons</strong> and then stood down after mission completion.</li>
+          <li><strong>Closure (2025→).</strong> The Navy’s closure team is executing tank and pipeline cleaning, ventilation, and permanent decommissioning under regulator approvals, while environmental remediation continues.</li>
+        </ul>
+      </section>
+
+      <section id="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">7) The one-line takeaway</h2>
+        <p class="takeaway">
+          Red Hill is no longer Hawaiʻi’s hidden fuel reserve—it’s a closure and cleanup mission, with fuels now routed through commercial terminals and pipelines island-wide.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
